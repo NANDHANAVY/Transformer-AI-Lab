@@ -1,0 +1,41 @@
+/* Responsive helpers that are awkward to express with utility classes alone. */
+
+/* Diagrams keep a readable minimum width and scroll horizontally on small screens. */
+.diagram-scroll {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+
+.diagram-scroll > svg {
+  display: block;
+  min-width: var(--diagram-min, 560px);
+}
+
+/* Touch-friendly targets on coarse pointers. */
+@media (pointer: coarse) {
+  .touch-target {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  .range {
+    height: 0.75rem;
+  }
+}
+
+/* Heatmap cells shrink on narrow screens; labels rotate. */
+@media (max-width: 640px) {
+  .heatmap-label {
+    font-size: 10px;
+  }
+}
+
+/* Print: hide navigation chrome. */
+@media print {
+  header,
+  aside,
+  .no-print {
+    display: none !important;
+  }
+}

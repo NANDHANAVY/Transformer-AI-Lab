@@ -1,0 +1,673 @@
+# PROJECT: MULTILINGUAL TRANSFORMER EXPLAINER – TRANSFORMER AI LEARNING LAB
+
+## 1. Project Overview
+
+Develop a modern, interactive, educational web application inspired by:
+
+https://poloclub.github.io/transformer-explainer/
+
+The application should visually explain how Transformer architecture and Large Language Models (LLMs) work, from input text to final output prediction.
+
+The website must be beginner-friendly, interactive, visually engaging, multilingual, and fully responsive.
+
+Use React.js as the primary frontend technology.
+
+The application should not simply display static educational content. Every major component should have interactive controls, animations, dynamic diagrams, and real-time updates.
+
+## 2. Technology Stack
+
+Frontend:
+- React.js
+- Vite
+- JavaScript or TypeScript
+- HTML5
+- CSS3
+- Tailwind CSS
+
+Visualization:
+- D3.js
+- SVG
+- Framer Motion
+- React Flow (where appropriate)
+- Canvas for advanced visualizations
+
+State Management:
+- React Context API
+- useState
+- useReducer
+- Zustand (optional)
+
+Internationalization:
+- i18next
+- react-i18next
+
+Icons:
+- Lucide React
+
+Charts:
+- Recharts
+- D3.js
+
+Backend (optional):
+- Python
+- FastAPI
+- REST API
+
+AI Integration:
+- Transformers.js
+- ONNX Runtime Web
+- Hugging Face models
+- Optional backend inference API
+
+## 3. Multilingual Support
+
+The application must support the following languages:
+
+1. English
+2. Tamil
+3. Kannada
+4. Hindi
+5. Thanglish (Tamil written using English characters)
+6. Kanglish (Kannada written using English characters)
+
+Additional language support should be easy to add.
+
+### Language selector
+
+Create a language selector in the navigation bar.
+
+Display language names in their native or familiar forms:
+
+- English
+- தமிழ்
+- ಕನ್ನಡ
+- हिन्दी
+- Thanglish
+- Kanglish
+
+When a user changes the language, immediately update:
+
+- Navigation labels
+- Page headings
+- Buttons
+- Explanations
+- Tooltips
+- Diagram labels
+- Learning instructions
+- Interactive examples
+- Error messages
+- Help sections
+
+Do not reload the website when switching languages.
+
+### Translation architecture
+
+Use separate JSON translation files.
+
+Example:
+
+src/locales/
+  en/translation.json
+  ta/translation.json
+  kn/translation.json
+  hi/translation.json
+  thanglish/translation.json
+  kanglish/translation.json
+
+Use react-i18next for translation management.
+
+Example:
+
+{
+  "home": "Home",
+  "learn": "Learn Transformer",
+  "attention": "Self Attention",
+  "tokenization": "Tokenization"
+}
+
+For Thanglish and Kanglish, provide natural transliterations and conversational explanations rather than literal, awkward translations.
+
+Persist the selected language using localStorage.
+
+Important:
+The original user input must remain unchanged when changing the interface language. Do not automatically translate user input unless the user explicitly enables translation.
+
+## 4. Website Design and User Experience
+
+Create a premium, modern educational dashboard.
+
+Design inspiration:
+- Transformer Explainer
+- Google AI educational experiences
+- Hugging Face
+- Modern AI developer dashboards
+
+Visual style:
+- Clean and professional
+- Purple, blue and cyan accents
+- Light and dark themes
+- Rounded cards
+- Smooth transitions
+- Animated neural network diagrams
+- Interactive visual components
+- Clear typography
+
+The website should include:
+
+### Header
+
+- Project logo: Transformer AI Lab
+- Home
+- Learn
+- Playground
+- Architecture
+- About
+- Language selector
+- Light/Dark theme toggle
+
+### Main landing page
+
+Display a hero section:
+
+Title:
+"Understand How Transformers Think"
+
+Subtitle:
+"Explore the technology behind modern AI through interactive visualizations."
+
+Include:
+- Start Learning button
+- Explore Transformer button
+- Animated Transformer architecture preview
+- Interactive token visualization
+
+## 5. Main Learning Modules
+
+Create individual interactive modules for the following concepts.
+
+### Module 1: Introduction to Transformers
+
+Explain:
+- What is a Transformer?
+- Why Transformers are important
+- Evolution of NLP
+- Traditional RNN vs LSTM vs Transformer
+- Applications of Transformers
+
+Include comparison diagrams and illustrations.
+
+### Module 2: Tokenization
+
+Explain how input text is divided into tokens.
+
+Features:
+- Text input box
+- Tokenize button
+- Token visualization
+- Unique color for each token
+- Token ID display
+- Token count
+- Character count
+- Token-by-token explanation
+
+Example input:
+
+"Hello, how are you?"
+
+Show the output as colored token blocks.
+
+Whenever the user modifies the input, update the visualization immediately or when the user selects Tokenize.
+
+### Module 3: Embeddings
+
+Explain:
+- Token embeddings
+- Vector representations
+- Positional embeddings
+- Embedding dimensions
+
+Features:
+- Animated embedding vectors
+- Interactive vector visualization
+- Token selection
+- Dimension values
+- Positional encoding visualization
+
+Show how words become numerical vectors.
+
+### Module 4: Self-Attention Mechanism
+
+This is one of the most important modules.
+
+Explain:
+- Query (Q)
+- Key (K)
+- Value (V)
+- Attention scores
+- Softmax
+- Weighted sum
+- Context vectors
+
+Create an animated attention diagram.
+
+Visual flow:
+
+Input Tokens
+    ↓
+Token Embeddings
+    ↓
+Query / Key / Value
+    ↓
+Attention Score Calculation
+    ↓
+Softmax
+    ↓
+Weighted Value Aggregation
+    ↓
+Contextual Representation
+
+### Animated attention diagram requirements
+
+Build an interactive SVG/D3-based diagram.
+
+The visualization must include:
+
+1. Token nodes.
+2. Query nodes.
+3. Key nodes.
+4. Value nodes.
+5. Connecting lines.
+6. Animated data flow.
+7. Attention score heatmap.
+8. Dynamic weights.
+9. Highlighted token relationships.
+
+When a user selects a token:
+- Highlight the selected token.
+- Show its Query vector.
+- Display Key comparisons against other tokens.
+- Animate attention connections.
+- Update attention scores.
+- Display the final weighted Value representation.
+
+Use animated particles moving through the connections.
+
+Use line thickness or opacity to represent attention strength.
+
+Provide a heatmap where each cell represents an attention weight.
+
+On hover, display:
+- Source token
+- Target token
+- Attention weight
+- Explanation of the relationship
+
+On clicking a heatmap cell, highlight the corresponding connection in the diagram.
+
+All visualizations must update when the input sentence changes.
+
+### Module 5: Multi-Head Attention
+
+Explain why multiple attention heads are used.
+
+Display:
+- Head 1
+- Head 2
+- Head 3
+- Head 4
+- Additional configurable heads
+
+Each head should have its own visualization.
+
+Allow users to:
+- Select a head.
+- Compare attention patterns.
+- Highlight differences.
+- View attention matrices.
+
+Use separate colors for different heads.
+
+### Module 6: Feed Forward Neural Network (MLP)
+
+Explain:
+- Linear layers
+- Activation functions
+- ReLU
+- GELU
+- Hidden dimensions
+- Output projection
+
+Create an animated neural network diagram.
+
+Allow users to change:
+- Number of neurons
+- Activation function
+- Hidden layer dimensions
+
+Update the diagram immediately.
+
+### Module 7: Transformer Architecture
+
+Display a complete Transformer architecture.
+
+Include:
+- Input embeddings
+- Positional encoding
+- Multi-head attention
+- Add & Norm
+- Feed Forward Network
+- Output layer
+- Softmax
+
+Allow users to click each component and view its explanation.
+
+Use animated arrows to show information flow.
+
+### Module 8: Next Token Prediction
+
+Explain how LLMs predict the next token.
+
+Features:
+- Text input
+- Prediction button
+- Candidate tokens
+- Probability distribution
+- Top-K selection
+- Top-P selection
+- Temperature control
+
+Display a dynamic probability chart.
+
+If a real model is connected, use its inference output. Otherwise, clearly label results as simulated educational examples.
+
+### Module 9: Transformer Playground
+
+Create an interactive workspace.
+
+Allow users to:
+- Enter custom sentences.
+- Change model settings.
+- Explore tokenization.
+- Inspect embeddings.
+- Visualize attention.
+- Compare attention heads.
+- Inspect next-token predictions.
+
+Provide reset and example buttons.
+
+## 6. Real-Time Interaction Requirements
+
+This is a critical requirement.
+
+All user changes must immediately reflect across dependent components without requiring a page refresh.
+
+Examples:
+
+1. Changing the language updates every translated interface element.
+2. Changing the input sentence updates tokens and token IDs.
+3. Selecting a token updates its Query, Key and Value visualizations.
+4. Changing attention heads updates the corresponding heatmaps.
+5. Changing temperature updates the prediction probability distribution.
+6. Changing the theme updates the complete application.
+7. Changing visualization settings updates the diagram immediately.
+8. Changing model parameters updates all relevant visualizations.
+
+Use centralized React state management.
+
+Avoid duplicated and inconsistent state.
+
+Use React hooks, Context API or Zustand.
+
+Use debouncing for expensive input operations.
+
+Maintain smooth animations during updates.
+
+## 7. Demo Images and Illustrations
+
+Include high-quality educational images and illustrations.
+
+Create or source visual assets for:
+
+- Transformer architecture
+- Neural network structure
+- Tokenization
+- Word embeddings
+- Positional encoding
+- Self-attention
+- Multi-head attention
+- Feed-forward networks
+- Language model prediction
+
+Use SVG diagrams for technical architecture and animated components.
+
+Use educational illustrations for landing pages and introductory sections.
+
+Suggested image sources:
+- Hugging Face documentation
+- Wikimedia Commons
+- Google DeepMind educational resources
+- Original SVG illustrations
+
+Avoid using unrelated stock photos.
+
+Images must have:
+- Responsive sizing
+- Descriptive alt text
+- Optimized file sizes
+- Consistent visual styling
+
+## 8. Navigation and Page Structure
+
+Create the following pages:
+
+1. Home
+2. Introduction
+3. Tokenization
+4. Embeddings
+5. Self-Attention
+6. Multi-Head Attention
+7. Feed Forward Network
+8. Transformer Architecture
+9. Next Token Prediction
+10. Playground
+11. About
+
+Use React Router.
+
+Provide a sidebar with module navigation.
+
+Display learning progress.
+
+Allow users to move between modules without losing their playground input.
+
+## 9. Responsive Design
+
+The application must work on:
+
+- Desktop
+- Laptop
+- Tablet
+- Mobile
+
+For smaller screens:
+- Convert the sidebar into a collapsible menu.
+- Make diagrams horizontally scrollable when necessary.
+- Keep controls touch-friendly.
+- Adapt heatmaps and charts.
+- Prevent text overflow.
+
+## 10. Accessibility and Performance
+
+Implement:
+- Keyboard navigation
+- ARIA labels
+- Accessible color contrast
+- Screen-reader-friendly descriptions
+- Reduced-motion support
+- Lazy loading
+- Code splitting
+- Optimized SVG rendering
+- Efficient React rendering
+
+Animations must not make the website difficult to use.
+
+## 11. Project Folder Structure
+
+Use a modular project structure:
+
+src/
+  assets/
+    images/
+    diagrams/
+    icons/
+
+  components/
+    Header.jsx
+    Sidebar.jsx
+    LanguageSelector.jsx
+    ThemeToggle.jsx
+    TokenDisplay.jsx
+    AttentionHeatmap.jsx
+    AttentionDiagram.jsx
+    EmbeddingVisualizer.jsx
+    NeuralNetworkDiagram.jsx
+    ProbabilityChart.jsx
+
+  pages/
+    Home.jsx
+    Introduction.jsx
+    Tokenization.jsx
+    Embeddings.jsx
+    SelfAttention.jsx
+    MultiHeadAttention.jsx
+    FeedForward.jsx
+    Architecture.jsx
+    Prediction.jsx
+    Playground.jsx
+    About.jsx
+
+  context/
+    LanguageContext.jsx
+    ThemeContext.jsx
+    TransformerContext.jsx
+
+  hooks/
+    useTokenizer.js
+    useAttention.js
+    useTransformer.js
+
+  locales/
+    en/
+    ta/
+    kn/
+    hi/
+    thanglish/
+    kanglish/
+
+  services/
+    tokenizer.js
+    attention.js
+    embedding.js
+    prediction.js
+
+  styles/
+    global.css
+    animations.css
+    responsive.css
+
+  App.jsx
+  main.jsx
+
+## 12. Testing and Validation
+
+Test the following:
+
+- Language switching without reload.
+- Tamil and Kannada Unicode rendering.
+- Thanglish and Kanglish text rendering.
+- Tokenization updates.
+- Attention animation updates.
+- Heatmap accuracy.
+- Theme switching.
+- Mobile responsiveness.
+- Navigation.
+- Playground state persistence.
+- Error handling.
+- Accessibility.
+
+## 13. Important Development Rules
+
+1. Use React.js and Vite.
+2. Build reusable components.
+3. Do not create static-only visualizations.
+4. Do not use hardcoded attention values when claiming to display real model outputs.
+5. Keep simulated data clearly distinguished from real inference.
+6. Implement actual state-driven interactions.
+7. Do not reload the page when changing settings.
+8. Ensure all language files have complete translations.
+9. Use clean and maintainable code.
+10. Do not leave non-functional buttons.
+11. Do not use placeholder images in the final version.
+12. Keep the website visually close in educational purpose and interaction quality to the reference, but create an original interface and implementation.
+
+## 14. Final Deliverables
+
+Provide:
+
+- Complete React.js source code.
+- All reusable components.
+- Complete translation files.
+- Interactive attention diagrams.
+- Animated Transformer architecture.
+- Educational illustrations and demo images.
+- Responsive styling.
+- README.md.
+- Installation instructions.
+- Development instructions.
+- Production build instructions.
+
+The final application must be fully functional, interactive, multilingual, and ready for deployment.
+
+## FINAL GOAL
+
+Build a high-quality educational platform that allows a beginner to understand how a Transformer works visually, interactively, and in their preferred language.
+
+The user should be able to type a sentence, watch it move through the Transformer architecture, explore attention relationships, understand token predictions, and change every setting with immediate visual feedback.
+## DEVELOPMENT STATUS (auto-maintained – read this first when resuming)
+
+Last updated: 2026-11-30 (end of session 1). See CLAUDE.md for architecture, conventions and gotchas.
+State: ALL REQUIRED DELIVERABLES DONE. App builds, tests pass, all 6 languages complete.
+
+### Done
+- [x] Vite 7 + React 19 + Tailwind 4 scaffold, React Router (11 pages + 404, lazy-loaded, ErrorBoundary per page),
+      SPA rewrites (public/_redirects, vercel.json), VITE_BASE for sub-path hosting
+- [x] Services (pure JS, deterministic): math, tokenizer, embedding, attention, mlp, transformer, prediction
+      → `npm test`: 26/26 passing (softmax, causal mask, top-k/top-p, tokenizer round-trip, Indic scripts, coreference head)
+- [x] Central state: TransformerContext (useReducer + localStorage persistence + debounced recompute)
+- [x] ThemeContext (light/dark + animation toggle honouring prefers-reduced-motion), LanguageContext (no reload, <html lang>)
+- [x] i18n: en, ta, kn, hi, thanglish, kanglish – 663 keys each, lazy-loaded chunks; `npm run check:i18n` passes
+- [x] Layout: Header (nav, language listbox, motion + theme toggles), Sidebar with progress, mobile drawer, Footer
+- [x] Visualizations: TokenDisplay, AttentionDiagram (Q/K/V nodes, weighted edges, particles, 7-step phases),
+      AttentionHeatmap (hover/focus tooltip + explanation, click → highlights diagram edge, arrow-key nav),
+      EmbeddingVisualizer (PCA), PositionalEncodingChart, NeuralNetworkDiagram, ActivationChart,
+      ProbabilityChart (Recharts), ArchitectureDiagram (decoder-only + encoder–decoder, clickable, play flow
+      with live data of the user's sentence), HeroArchitecture, SequenceComparison (RNN/LSTM/Transformer), module SVG art
+- [x] Pages: Home, Introduction, Tokenization, Embeddings, SelfAttention, MultiHeadAttention, FeedForward,
+      Architecture, Prediction, Playground, About, NotFound
+- [x] Browser-tested (Playwright MCP): 12 routes, 0 console errors; dark mode; mobile 390px has no horizontal
+      overflow on any page; drawer; heatmap tooltip; generation appends + persists; language switching across all
+      6 languages with no reload, input unchanged, <html lang> updated, Tamil/Kannada/Hindi render correctly
+- [x] Responsive sweep (session 2): 11 pages × 1366×637, 1280×720, 1024×768, 820×1180, 390×844 – no element
+      overflows the viewport, header always fits. Fixed: mobile drawer now closes when the window crosses 1024px
+      (previously the body scroll lock stayed on). User-reported "not fit to screen" was the Playwright window
+      pinned at 1440 wide inside a 1366 window, not an app bug (see CLAUDE.md gotchas).
+- [x] README.md (features, simulation honesty, install/dev/build/deploy, structure, adding a language, a11y)
+- [x] Production build passes (`npm run build`), entry chunk ~57 kB, vendor chunks split
+
+### Optional next steps (not required by the master prompt)
+- [ ] Real-model mode on the Prediction page via Transformers.js (`@huggingface/transformers`, e.g. Xenova/distilgpt2):
+      lazy dynamic import behind an explicit "Load real model (~100 MB)" button; feed its logits into
+      `applySampling()`; label results "Real model: distilgpt2" and keep attention views labelled simulated.
+- [ ] Playwright E2E test suite committed to the repo (language switch, persistence, mobile overflow)
+- [ ] Expand prediction NGRAMS table for more natural simulated continuations
+- [ ] Lighthouse/axe audit pass; `git init` + first commit when the user asks

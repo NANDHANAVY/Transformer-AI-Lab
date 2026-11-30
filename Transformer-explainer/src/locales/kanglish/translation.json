@@ -1,0 +1,647 @@
+{
+  "app": { "name": "Transformer AI Lab" },
+  "nav": {
+    "home": "Home",
+    "learn": "Kaliyona",
+    "playground": "Playground",
+    "architecture": "Architecture",
+    "about": "Namma bagge",
+    "menu": "Menu",
+    "openMenu": "Menu open maadi",
+    "closeMenu": "Menu close maadi",
+    "mainNav": "Main navigation",
+    "moduleNav": "Module navigation",
+    "skipToContent": "Content ge direct aagi hogi"
+  },
+  "language": { "label": "Interface bhaashe", "select": "Bhaashe choose maadi" },
+  "theme": {
+    "toLight": "Light theme ge badalisi",
+    "toDark": "Dark theme ge badalisi",
+    "motionOn": "Animation on maadi",
+    "motionOff": "Animation off maadi"
+  },
+  "footer": {
+    "tagline": "Transformer hege yochane maadutte anta nimma bhaasheyalle kaliri.",
+    "paper": "Original paper odi",
+    "simulatedNote": "Visualisations ella ondu chikka simulated model use maadutte."
+  },
+  "sidebar": {
+    "modules": "Learning modules",
+    "progress": "Nimma progress",
+    "progressLabel": "{{total}} modules alli {{done}} mugididhe",
+    "visited": "Nodiddu aaytu",
+    "resetProgress": "Progress reset maadi"
+  },
+  "common": {
+    "simulated": "Simulated",
+    "simulatedTooltip": "Ee numbers nimma browser alli odo ondu chikka educational model inda barutte, trained LLM inda alla. Maths nijavaagide; patterns sulabhavaagi kaanisli anta weights na naave set maadiddivi.",
+    "moduleNumber": "Module {{number}}",
+    "takeaways": "Mukhya points",
+    "completed": "Mugididhe",
+    "markComplete": "Mugitu anta mark maadi",
+    "open": "Module open maadi",
+    "updating": "Update aagtide…",
+    "loading": "Load aagtide…",
+    "play": "Play",
+    "pause": "Pause",
+    "step": "Mundina step",
+    "reset": "Reset",
+    "restart": "Matte shuru maadi",
+    "next": "Mundhe",
+    "previous": "Hindhe",
+    "stepOf": "Step {{step}} / {{total}}",
+    "selectToken": "Ondu token select maadi",
+    "negative": "negative",
+    "positive": "positive"
+  },
+  "input": {
+    "label": "Nimma sentence",
+    "placeholder": "Yaava bhaasheyalli aadru ondu sentence type maadi…",
+    "help": "Neevu badalisidre ella visualization automatic aagi update aagutte.",
+    "clear": "Text alisi",
+    "reset": "Default sentence ge vaapas hogi",
+    "examples": "Examples"
+  },
+  "examples": {
+    "cat": "The cat sat…",
+    "hello": "Hello, how are you?",
+    "ai": "AI is changing…",
+    "fox": "Quick brown fox",
+    "attention": "Attention is all…",
+    "ta": "தமிழ்",
+    "kn": "ಕನ್ನಡ",
+    "hi": "हिन्दी",
+    "thanglish": "Thanglish",
+    "kanglish": "Kanglish"
+  },
+  "errors": {
+    "emptyInput": "Transformer olage sentence hege hogutte anta nodoke, ondu sentence type maadi.",
+    "tooManyTokens": "Nimma text alli {{total}} tokens ide. Speed gaagi modalina {{max}} maatra toristhidivi.",
+    "renderTitle": "Ee page draw maadovaaga enoo tappaaytu",
+    "renderBody": "Nimma saved settings haLeyadu irabahudu. App reset maadidre saamaanyavaagi sari aagutte.",
+    "resetApp": "Reset maadi reload maadi",
+    "notFoundTitle": "Page sikkilla",
+    "notFoundBody": "Ee page illa. Banni, matte kaliyoke hogona."
+  },
+  "settings": {
+    "title": "Model settings",
+    "reset": "Reset",
+    "dModel": "Embedding size (d_model)",
+    "numHeads": "Attention heads",
+    "numHeadsHint": "Prati head padagalanna connect maadoke tannade aada ondu reeti kalitkolutte.",
+    "numLayers": "Layers",
+    "numLayersHint": "Eshtu Transformer blocks ondara mele ondu jodisiddivi.",
+    "viewLayer": "Layer torisi",
+    "viewHead": "Head torisi",
+    "causal": "Causal mask (GPT style)",
+    "causalHint": "On iddaga, prati word tannannu mattu tanna hindina words na maatra nodbahudu – left to right bareyo model thara.",
+    "mlpHidden": "Hidden neurons",
+    "mlpHiddenHint": "Feed-forward network na hidden layer size. Real models suMaaru 4 × d_model use maadtave.",
+    "activation": "Activation function",
+    "temperature": "Temperature",
+    "temperatureHint": "Kammi = safe, predictable; jaasti = creative, random.",
+    "topK": "Top-k",
+    "topKHint": "Tumba likely iro k tokens na maatra itkoli.",
+    "topP": "Top-p (nucleus)",
+    "topPHint": "Probabilities kooDisidre p barovantha, tumba chikka token group na itkoli."
+  },
+  "modules": {
+    "introduction": {
+      "title": "Transformer ge ondu intro",
+      "short": "Transformer andre enu, adu AI na hege badalisitu, RNN, LSTM na hege beat maadtu.",
+      "intro": "ChatGPT, Gemini, Claude – iga iro jaasti AI hinde Transformer anno ondu neural network design ide. Adu yaake special anta nodona."
+    },
+    "tokenization": {
+      "title": "Tokenization",
+      "short": "Text na hege tokens aagi cut maadi ID numbers aagi badalisthaare.",
+      "intro": "Model ge letters odoke aagalla. Modalu nimma text na tokens anno chikka chikka pieces aagi bhaagisthaare, prati token ge ondu ID number sigutte."
+    },
+    "embeddings": {
+      "title": "Embeddings",
+      "short": "Prati token meaning mattu position eradanno hidiyo number vector aagi hege badalagutte.",
+      "intro": "Prati token ID numbers list aagi – ondu vector aagi – badalagutte. Similar words ge similar vectors; prati word elli ide anta ondu position signal heLutte."
+    },
+    "selfAttention": {
+      "title": "Self-Attention",
+      "short": "Context artha maadkoLLoke prati word bere words na hege nodutte.",
+      "intro": "Self-attention prati word suttha iro words inda info collect maadoke help maadutte. Heegene “it” andre “the cat” anta model ge gottaagutte."
+    },
+    "multiHead": {
+      "title": "Multi-Head Attention",
+      "short": "Tumba attention heads, prati ondu bere bere relationship na kandu hidiyutte.",
+      "intro": "Ondu attention pattern badalu, Transformer tumba heads na ondhe saari odisutte. Prati head bere enanno gamanisoke kalitkolutte."
+    },
+    "feedForward": {
+      "title": "Feed-Forward Network",
+      "short": "Attention aada mele prati token na process maado chikka neural network.",
+      "intro": "Attention words madhye info mix maadid mele, ondu feed-forward network (MLP) prati token bagge pratyekavaagi yochane maadutte."
+    },
+    "architecture": {
+      "title": "Transformer Architecture",
+      "short": "Full picture: prati block, avu hege connect aagtave, data hege flow aagutte.",
+      "intro": "Iga ellavannu serisona. Yaava block na aadru click maadi adu enu maadutte anta nodi, illa play otti nimma sentence model olage travel maadodanna nodi."
+    },
+    "prediction": {
+      "title": "Next-Token Prediction",
+      "short": "Probability, temperature, top-k, top-p use maadi LLM mundina word na hege choose maadutte.",
+      "intro": "Konege, saadhyaviro prati mundina token ge model ondu probability kodutte. Yaavudu select aagbeku anta sampling settings decide maadtave."
+    },
+    "playground": {
+      "title": "Transformer Playground",
+      "short": "Ella tools ondhe kade: yaava setting badalisidru ella update aagodanna nodi.",
+      "intro": "Free aagi experiment maadi. Sentence type maadi, model settings badalisi, tokens, embeddings, attention heads, predictions ellanna pakkadalle explore maadi."
+    }
+  },
+  "illustrations": {
+    "introduction": "Illustration: Transformer block olage hogi horage baro tokens",
+    "tokenization": "Illustration: colour tokens mattu ID numbers aagi bhaagisida sentence",
+    "embeddings": "Illustration: vector space alli points aagi iro words, similar words hattira",
+    "selfAttention": "Illustration: ‘it’ word hindina words ge attention lines kalisutte",
+    "multiHead": "Illustration: bere bere pattern iro naalku chikka attention heatmaps",
+    "feedForward": "Illustration: input, hidden, output neurons iro chikka neural network",
+    "architecture": "Illustration: embedding inda softmax varege jodisida Transformer blocks",
+    "prediction": "Illustration: mundina word probabilities bar chart",
+    "playground": "Illustration: sliders, text box, heatmap iro workspace"
+  },
+  "home": {
+    "eyebrow": "Interactive · Visual · Multilingual",
+    "title": "Transformer Hege Yochane Maadutte Anta Tiliri",
+    "subtitle": "Interactive visualizations mulaka, modern AI hinde iro technology na explore maadi.",
+    "startLearning": "Kaliyoke Shuru Maadi",
+    "exploreTransformer": "Transformer Explore Maadi",
+    "heroDiagramAria": "Animated diagram: nimma words tokens aagi, embedding vectors aagi, attention mattu neural network mulaka hogi, mundina word probabilities aagtave.",
+    "stages": {
+      "embedding": "Embeddings",
+      "attention": "Self-attention",
+      "mlp": "Feed-forward",
+      "output": "Mundina token probabilities"
+    },
+    "tryTitle": "Try maadi: nimma words tokens aagodanna nodi",
+    "tryBody": "Enaadru type maadi. Mele iro preview mattu kelage iro tokens type maadtiddante update aagtave.",
+    "nextGuess": "Mundina token guess",
+    "openPlayground": "Playground alli open maadi",
+    "howTitle": "Transformer nimma sentence na hege odutte",
+    "how": {
+      "tokenize": { "title": "Tokenize", "body": "Text na tokens aagi – words illa word pieces aagi – bhaagisi, prati ondakku ondu ID kodtaare." },
+      "embed": { "title": "Embed", "body": "Prati ID ondu number vector aagutte, jothege adara position signal kooda." },
+      "attend": { "title": "Attend", "body": "Self-attention prati token bere tokens inda context collect maadoke bidutte." },
+      "predict": { "title": "Predict", "body": "Final vectors mundina token na probabilities aagtave." }
+    },
+    "modulesTitle": "Learning path",
+    "modulesBody": "Modalina idea inda full model varege, ombattu hands-on modules."
+  },
+  "intro": {
+    "what": {
+      "title": "Transformer andre enu?",
+      "body": "Transformer ondu tharaha neural network – full sequence na ondhe saari odi, yaava parts ondakkondu connected anta kalitkolutte. 2017 alli “Attention Is All You Need” paper alli idanna introduce maadidru."
+    },
+    "keyIdea": {
+      "title": "Main idea: attention",
+      "body": "Word word aagi odo badalu, prati word bere prati word na direct aagi “nodi” adu eshtu important anta decide maadutte. Ide self-attention."
+    },
+    "pipeline": {
+      "title": "Text inda prediction varege",
+      "body": "Text → tokens → vectors → attention + chikka neural networks na tumba layers → mundina token probabilities. Ee lab na prati module ondu step na explain maadutte."
+    },
+    "why": {
+      "title": "Transformer yaake mukhya",
+      "body": "HaLe models na thadeda problems na Transformer solve maadtu, adu billions of parameters varege beLeyabahudu.",
+      "parallel": { "title": "Fast, parallel training", "body": "Ella words ondhe saari process aagodrinda, GPUs tumba dodda text mele train maadbahudu." },
+      "longRange": { "title": "Long-range artha maadkoLLodu", "body": "Yaava word aadru yaava word jothe aadru direct aagi connect aagbahudu, eshtu dooradalli iddru." },
+      "scale": { "title": "Size jaasti aadante better", "body": "Jaasti data alli train maadida dodda models innu innu better aadvu – ade ivattina LLMs." },
+      "transfer": { "title": "Ondu model, tumba kelsa", "body": "Pretrained Transformer na translation, chat, coding, search – heege tumba kelsakke adapt maadbahudu." }
+    },
+    "timeline": {
+      "title": "NLP na evolution",
+      "body": "Language AI kaala kaLedante hege beLeyitu anta nodoke ondu milestone click maadi.",
+      "items": {
+        "rules": { "year": "1950s–80s", "title": "Rule-based systems", "body": "Experts grammar rules, dictionaries ella kaiyinda bareyuttidru. Enaadru unexpected bandre system odedu hogtittu." },
+        "statistical": { "year": "1990s", "title": "Statistical NLP", "body": "Dodda text collections alli word sequences (n-grams) count maadi, saamaanyavaagi mundhe enu barutte anta models guess maadtidvu." },
+        "word2vec": { "year": "2013", "title": "Word embeddings", "body": "Word2Vec words ge vectors kalitu, ‘king’, ‘queen’ hattira bandvu. Meaning geometry aaytu." },
+        "seq2seq": { "year": "2014", "title": "RNN & LSTM seq2seq", "body": "Recurrent networks ondu saari ondu word odi memory na mundhe tagondu hogtidvu. Translation ge chennaagittu, aadre slow, uddha text alli marethoytittu." },
+        "attention": { "year": "2015", "title": "Attention banthu", "body": "Bahdanau mattu team, decoder ella input words na ‘tirugi nodoke’ bittru – memory problem tumba solve aaytu." },
+        "transformer": { "year": "2017", "title": "Transformer", "body": "“Attention Is All You Need” recurrence na full aagi tegeditu. Attention, feed-forward layers maatra – fast, parallel, powerful." },
+        "pretrained": { "year": "2018", "title": "BERT & GPT", "body": "Models na modalu dodda text alli pretrain maadi, aamele fine-tune maadidru. BERT eradu kadeyinda odithu; GPT mundina word predict maadtu." },
+        "scale": { "year": "2020", "title": "GPT-3, scaling", "body": "175 billion parameters iro GPT-3, prompt alli swalpa examples kottre saaku hosa tasks maadtittu." },
+        "chat": { "year": "2022", "title": "Chat assistants", "body": "Instruction tuning, human feedback serkondu LLMs na ChatGPT, Claude thara helpful assistants aagi maadtu." },
+        "multimodal": { "year": "2023+", "title": "Multimodal & multilingual", "body": "Iga iro Transformers images, audio, code, Tamil, Kannada, Hindi – tumba languages handle maadtave." }
+      }
+    },
+    "compare": {
+      "title": "RNN vs LSTM vs Transformer",
+      "body": "Prati model sentence na hege odutte anta nodoke play otti. Prati box alli iro percentage, aa word iga iro step mele innu eshtu influence maadtide anta torisutte.",
+      "rnn": "RNN",
+      "lstm": "LSTM",
+      "transformer": "Transformer",
+      "cellState": "cell state (long-term memory)",
+      "parallelNote": "Ella words 1 parallel step alli",
+      "sequentialNote": "Ondaada mele ondu: step {{step}}",
+      "stepOf": "Word {{step}} / {{total}}",
+      "aria": "‘The cat that I saw was tired’ sentence na RNN, LSTM, Transformer ododanna compare maadutte.",
+      "caption": "‘tired’ barovashtrali RNN ‘cat’ na bega marethbidutte. LSTM swalpa jaasti hottu nenapitkolutte. Transformer attention inda ‘tired’ na direct aagi ‘cat’ ge connect maadutte."
+    },
+    "table": {
+      "caption": "RNN, LSTM, Transformer models comparison",
+      "feature": "Feature",
+      "rows": {
+        "processing": { "label": "Hege odutte", "rnn": "Ondu saari ondu word", "lstm": "Ondu saari ondu word, gates jothe", "transformer": "Ella words ondhe saari" },
+        "longRange": { "label": "Long-range links", "rnn": "Weak – memory bega hogutte", "lstm": "Better – cell state info na kaapadutte", "transformer": "Strong – yaava words madhye aadru direct attention" },
+        "speed": { "label": "Training speed", "rnn": "Slow", "lstm": "Slow", "transformer": "GPU alli fast" },
+        "memory": { "label": "Main weakness", "rnn": "Vanishing gradients", "lstm": "Innu sequential, scale maadoke kashta", "transformer": "Cost sequence length² aagi beLeyutte" },
+        "parallel": { "label": "Parallel processing", "rnn": "Illa", "lstm": "Illa", "transformer": "Haudu" },
+        "use": { "label": "Ivattu usual use", "rnn": "Tumba chikka illa streaming models", "lstm": "Speech, time series", "transformer": "LLMs, translation, vision – hecchu kadime ella" }
+      }
+    },
+    "apps": {
+      "title": "Transformer elli ella use aagutte",
+      "body": "Ondhe architecture, aashcharya aago ashtu applications na run maadutte.",
+      "items": {
+        "chat": { "title": "Chat assistants", "body": "ChatGPT, Gemini, Claude thara maatadodo AI." },
+        "translation": { "title": "Translation", "body": "English, Tamil, Kannada, Hindi – bhaashegala madhye translate maadodu." },
+        "summarization": { "title": "Summary", "body": "Dodda documents na chikka summary aagi maadodu." },
+        "code": { "title": "Code generation", "body": "Programs bareyodu, explain maadodu." },
+        "search": { "title": "Search", "body": "Search query na nijavaada artha tiLkoLLodu." },
+        "speech": { "title": "Speech", "body": "Speech recognition, text-to-speech." },
+        "vision": { "title": "Vision", "body": "Vision Transformers image patches na tokens thara nodtave." },
+        "science": { "title": "Science", "body": "Protein structure prediction, drug discovery." }
+      }
+    },
+    "takeaways": {
+      "0": "Transformer ella tokens na parallel aagi odi, attention inda connect maadutte.",
+      "1": "RNN, LSTM na long-range memory problem na attention solve maadutte.",
+      "2": "Ide design chatbots, translation, coding tools ellanna run maadutte."
+    }
+  },
+  "tokenization": {
+    "inputTitle": "Text type maadi",
+    "inputBody": "Yaava bhaasheyalli aadru sentence type maadi. Live update on iddre type maadtiddante tokens badalagtave; off maadidre Tokenize button use maadi.",
+    "liveUpdate": "Live update",
+    "tokenize": "Tokenize maadi",
+    "pending": "Innu tokenize aagilla – Tokenize otti.",
+    "outputTitle": "Tokens",
+    "outputBody": "Prati colour block ondu token. Dot (·) andre aa token ge seriro space. Details ge token click maadi.",
+    "showIds": "Token IDs torisi",
+    "tokenListLabel": "{{count}} tokens",
+    "tokenAria": "Token {{index}}: “{{text}}”, ID {{id}}",
+    "stats": { "tokens": "Tokens", "characters": "Characters", "words": "Words", "ratio": "Token ge characters" },
+    "detail": { "position": "Position", "id": "Token ID", "type": "Type", "chars": "Characters", "why": "Yaake ee token?" },
+    "kinds": { "word": "Full word", "subword": "Word piece", "number": "Number", "punct": "Punctuation", "space": "Space" },
+    "reasons": {
+      "common": "“{{text}}” common word, adakke vocabulary alli adakke tannade entry ide.",
+      "short": "“{{text}}” chikkadu, ondu token alle hidisutte.",
+      "prefix": "“{{text}}” ondu common prefix, dodda word inda bere maadiddu.",
+      "stem": "“{{text}}” dodda word na main part (stem).",
+      "chunk": "“{{text}}” ondu rare word na piece. Rare words na chikka pieces inda build maadtaare.",
+      "suffix": "“{{text}}” -ing, -tion thara ondu common ending (suffix).",
+      "shortIndic": "“{{text}}” Indian script alli ondu chikka word, ondu token aagi itiddivi.",
+      "grapheme": "“{{text}}” Indian-script word na letters (graphemes) group. Ee scripts saamaanyavaagi jaasti tokens aagi bhaagavaagtave.",
+      "number": "“{{text}}” – numbers na mooru mooru digits aagi bhaagisthaare.",
+      "contraction": "“{{text}}” ’s, ’re thara English contraction ending.",
+      "punct": "“{{text}}” punctuation; adakke bere token sigutte.",
+      "space": "Extra space bere token aagutte."
+    },
+    "explainTitle": "Token by token explanation",
+    "explainBody": "Tokenizer nimma text na yaake heege cut maadtu anta nodi.",
+    "table": { "token": "Token", "id": "ID", "explanation": "Explanation" },
+    "strategiesTitle": "Tokenize maadoke mooru reeti",
+    "strategiesBody": "Bere bere methods nimma text ge eshtu tokens kodtave anta compare maadi.",
+    "strategies": {
+      "character": { "name": "Character-level", "body": "Prati character ondu token. Vocabulary chikkadu, aadre sequences tumba uddha aagtave." },
+      "word": { "name": "Word-level", "body": "Prati word ondu token. Sequences chikkadu, aadre vocabulary tumba dodda aagutte, gottilladha words bandre break aagutte." },
+      "subword": { "name": "Subword (BPE)", "body": "Modern LLMs ide use maadtave: common words full aagi, rare words pieces aagi. Eradarallu best." }
+    },
+    "concepts": {
+      "token": { "title": "Token andre enu?", "body": "Token andre text na chikka unit – ondu word, word na part, number illa punctuation. LLMs letters alla, tokens na odtave, bareyuttave." },
+      "subword": { "title": "Yaake subwords?", "body": "“transform” + “ers” thara gottiro pieces na join maadi, fixed vocabulary yaava word na aadru – hosa words na kooda – handle maadutte." },
+      "vocab": { "title": "Vocabulary", "body": "Tokenizer hatra fixed token list ide. GPT-2 vocabulary alli {{size}} entries; ee lab ade size vocabulary na simulate maadutte." },
+      "ids": { "title": "Token IDs", "body": "Prati token ondu number jothe map aagutte. Model ee numbers na maatra nodutte. Illi torisiro IDs simulated, real GPT-2 IDs alla." }
+    },
+    "takeaways": {
+      "0": "Model process maadodakke modalu text na tokens aagi bhaagisthaare.",
+      "1": "Common words ondu token; rare words tumba pieces.",
+      "2": "Ondhe artha ge, English ginta Indian language text ge jaasti tokens beku."
+    }
+  },
+  "embeddings": {
+    "inputTitle": "Sentence, token",
+    "sumTitle": "“{{token}}” hege vector aagutte",
+    "sumBody": "Token embedding (word na artha) ge positional encoding (adu elli ide) add aagutte. Prati cell {{d}} dimensions alli ondu. Value nodoke cell mele hover maadi.",
+    "tokenVector": "Token embedding",
+    "positionVector": "Positional encoding (position {{pos}})",
+    "inputVector": "Transformer ge input",
+    "matrixTitle": "Embedding matrix",
+    "matrixBody": "Iga nimma sentence ondu number table: {{n}} tokens × {{d}} dimensions. Token select maadoke ondu row click maadi.",
+    "rowAria": "“{{token}}” token na input vector",
+    "spaceTitle": "Embedding space",
+    "spaceBody": "Neevu nodoke anta vectors na tumba dimensions inda 2-D ge (PCA use maadi) kadime maadiddivi. Related artha iro words hattira bilutte.",
+    "spaceAria": "Eradu dimensions ge project maadida token embeddings scatter plot",
+    "spaceHint": "Category nodoke point mele hover maadi; select maadoke token click maadi.",
+    "legendToken": "Nimma tokens",
+    "legendRef": "Reference words",
+    "showRefs": "Reference words torisi",
+    "similarTitle": "Tumba similar tokens",
+    "similarBody": "“{{token}}” mattu bere tokens madhye cosine similarity (1 = ondhe direction, 0 = sambandha illa).",
+    "peTitle": "Positional encoding",
+    "peBody": "Attention ge taanaagi word order gottilla. Bere bere frequency iro sine, cosine waves prati position ge unique fingerprint kodtave.",
+    "peHeatmap": "Position, dimension prakaara encoding values",
+    "peHeatmapAria": "{{rows}} positions, {{dims}} dimensions na positional encoding heatmap",
+    "peHeatmapHint": "Rows andre positions, columns andre dimensions. Wave nodoke ondu column click maadi.",
+    "peWave": "Dimension {{dim}} na wave",
+    "peWaveAria": "Dimension {{dim}} na positional encoding wave line chart",
+    "peWaveHint": "Ee dimension {{fn}} na frequency {{freq}} alli use maadutte. Dots nimma tokens na positions; dashed line compare maadoke dimension {{other}}.",
+    "dimension": "Dimension",
+    "categories": {
+      "animal": "animal", "person": "vyakti", "emotion": "feeling", "place": "jaaga", "food": "oota", "action": "action",
+      "pronoun": "pronoun", "function": "function word", "tech": "technology", "number": "number", "color": "colour",
+      "quality": "description", "time": "samaya", "punct": "punctuation", "space": "space", "unknown": "gottiro category illa"
+    },
+    "concepts": {
+      "token": { "title": "Token embeddings", "body": "Ondu lookup table prati token ID ge kalitiro vector kodutte. Training alli, ondhe thara use aago words ge similar vectors sigtave." },
+      "vector": { "title": "Vectors artha hidiyuttave", "body": "Ee space alli directions ge kooda artha irabahudu – chennaagi train aada models alli famous example: king − man + woman ≈ queen." },
+      "position": { "title": "Positional embeddings", "body": "Attention ella words na ondhe saari nodtiro kaarana, “dog bites man”, “man bites dog” bere bere aagirli anta position info add maadtaare." },
+      "dimensions": { "title": "Embedding dimensions", "body": "Neevu nodoke ee lab 8–64 dimensions use maadutte. GPT-2 small 768 use maadutte; dodda models 10,000 kintha jaasti." }
+    },
+    "takeaways": {
+      "0": "Prati token ondu number vector aagutte.",
+      "1": "Similar words ge similar vectors – artha geometry aagutte.",
+      "2": "Word order model ge gottaagli anta positional encoding add maadtaare."
+    }
+  },
+  "attention": {
+    "inputTitle": "Nimma sentence",
+    "walkthroughTitle": "Attention na step by step nodi",
+    "walkthroughBody": "Ondu token select maadi (diagram na left side alli click maadi), aamele 7 steps play maadi illa yaava step na aadru click maadi.",
+    "showAll": "Ella steps torisi",
+    "steps": {
+      "tokens": { "title": "Input tokens", "body": "Nimma sentence na tokens inda shuru maadtivi. Highlight aagiro token na follow maadtivi." },
+      "embeddings": { "title": "Token embeddings", "body": "Prati token ondu vector aagi olage barutte: adara embedding + position (illa hindina layer na output)." },
+      "qkv": { "title": "Query, Key, Value", "body": "Mooru weight matrices prati vector na Query (naanu enu hudukthidini?), Key (nanna hatra enu ide?), Value (naanu enu share maadtini?) aagi badalistave." },
+      "scores": { "title": "Attention scores", "body": "Select aada token na Query na prati Key jothe dot product inda compare maadtaare; numbers stable aagirli anta √d inda divide maadtaare." },
+      "softmax": { "title": "Softmax", "body": "Softmax scores na 0 – 1 madhye iro weights aagi badalisutte, ottu 100%. Dappa line = jaasti attention." },
+      "weighted": { "title": "Values na weighted sum", "body": "Prati Value na adara weight inda multiply maadi, ellanna kooDisthaare. Values inda flow aago particles na nodi." },
+      "context": { "title": "Contextual representation", "body": "Result: token ge ondu hosa vector – adu gamanisida words na info kooda iga adralli ide." }
+    },
+    "cols": { "tokens": "Tokens", "query": "Query (Q)", "key": "Key (K)", "value": "Value (V)", "output": "Output" },
+    "masked": "masked",
+    "patternBias": "head bias",
+    "diagramAria": "“{{token}}” bere tokens na hege attend maadutte anta torisuva attention diagram",
+    "selectTokenAria": "“{{token}}” na attention follow maadi",
+    "diagramHint": "Line thickness, opacity attention strength torisutte. Score hege calculate aaytu anta nodoke ondu Key mele hover maadi.",
+    "detail": {
+      "inputVector": "“{{token}}” na input vector",
+      "key": "Key token",
+      "score": "score",
+      "sum": "Σ weighted values = output",
+      "contextVector": "“{{token}}” na context vector",
+      "contextNote": "Ella heads na outputs serisi, input ge add maadi (residual), feed-forward network ge modalu normalise maadtaare."
+    },
+    "heatmapTitle": "Attention heatmap",
+    "heatmapBody": "Prati cell ondu attention weight. Details ge hover maadi, diagram alli aa connection highlight maadoke click maadi. Cells madhye move maadoke arrow keys use maadi.",
+    "heatmapAria": "{{count}} tokens na attention weights. Rows nodo tokens, columns nodalpaduva tokens.",
+    "showValues": "Percentages torisi",
+    "weight": "Attention weight",
+    "rowsCols": "Row: nodo token · Column: nodalpaduva token",
+    "maskedLegend": "Masked (future token)",
+    "explain": {
+      "masked": "“{{to}}” aamele barodrinda “{{from}}” adanna nodoke aagalla. Causal mask future words na mucchidutte.",
+      "weak": "“{{from}}” “{{to}}” kade hecchu kadime gamana kodalla ({{pct}}%).",
+      "self": "“{{from}}” tannanne attend maadutte ({{pct}}%), tanna swanta artha uLiskoLLoke.",
+      "previous": "“{{from}}” tanna hindina word “{{to}}” na nodutte ({{pct}}%). Ee head word order na track maadutte.",
+      "first": "“{{from}}” modalina token “{{to}}” na nodutte ({{pct}}%). Bere enu mukhya illadiddaga heads modalina token mele rest maadtave.",
+      "coreference": "“{{from}}” ondu pronoun, adu refer maadbahudaada “{{to}}” jothe link aagutte ({{pct}}%).",
+      "semantic": "Artha related aagiro kaarana “{{from}}” “{{to}}” na attend maadutte ({{pct}}%).",
+      "local": "“{{from}}” hattira iro “{{to}}” na attend maadutte ({{pct}}%). Ee head neighbours mele focus maadutte.",
+      "content": "Chikka function words skip maadi, “{{from}}” content word “{{to}}” na attend maadutte ({{pct}}%).",
+      "longRange": "“{{from}}” dooradalli iro “{{to}}” varege hinde reach maadutte ({{pct}}%).",
+      "generic": "Tanna Query aa Key ge eshtu match aagutte anno aadhaaradalli, “{{from}}” “{{to}}” ge {{pct}}% attention kodutte."
+    },
+    "formulaTitle": "Attention formula",
+    "formulaBody": "Q·Kᵀ prati query na prati key jothe compare maadutte. √dₖ inda divide maadidre scores sari range alli irtave. Softmax prati row na weights aagi badalisutte, V inda multiply maadidre values mix aagtave.",
+    "simulationNote": "Ee simulation alli Q/K/V weights random (train maadilla), adakke prati head real trained heads kalitkoLLo pattern thara ondu chikka, kaanuva bias add maadutte. Score = α · q·k/√d + head bias.",
+    "concepts": {
+      "query": { "title": "Query – naanu enu hudukthidini?", "body": "Ondu word keLo prashne thara: “it” keLutte “naanu yaava noun bagge maataadtidini?”" },
+      "key": { "title": "Key – nanna hatra enu ide?", "body": "Library book mele iro label thara. ChennaaDa match hudukoke queries na keys jothe compare maadtaare." },
+      "value": { "title": "Value – naanu enu share maadtini?", "body": "Match sikkida mele kaLisuva nijavaada info, attention pramaanakke." },
+      "mask": { "title": "Causal mask", "body": "GPT style models future words na mucchidtave; generate maadovaaga ondu word hinde bandiddanna maatra use maadutte." }
+    },
+    "takeaways": {
+      "0": "Prati token ondu Query, ondu Key, ondu Value create maadutte.",
+      "1": "Attention weights softmax(Q·Kᵀ/√d) inda barutte, yaavaagloo ottu 100%.",
+      "2": "Prati token na output ella Values na weighted mix – ade context!"
+    }
+  },
+  "multihead": {
+    "inputTitle": "Nimma sentence",
+    "gridTitle": "Ella {{n}} heads",
+    "gridBody": "Prati chikka heatmap select aada layer na ondu head. Inspect maadoke head click maadi. Percentage aa head eshtu focused anta heLutte.",
+    "focusNote": "Prati token sariyaagi ondu token na maatra nodidre focus = 100%; attention ellarigu samavaagi haradidre 0%.",
+    "headLabel": "Head {{n}}",
+    "selectedTitle": "Head {{n}}: {{name}}",
+    "compareTitle": "Eradu heads compare maadi",
+    "compareBody": "Eradu heads choose maadi. Mooraneya map avara attention elli tumba bere aagide anta torisutte.",
+    "headA": "Head A",
+    "headB": "Head B",
+    "difference": "Difference |A − B|",
+    "differenceSummary": "Heads {{a}}, {{b}} prati cell alli average aagi {{pct}}% bere – eradu bere bere relationships mele focus maadtave.",
+    "concatTitle": "Concatenate, project",
+    "concatBody": "“{{token}}” ge, {{h}} heads alli prati ondu {{dh}}-dimension output kodutte. Avanna join maadi W_O inda multiply maadi matte {{d}}-dimension vector padeyuttaare.",
+    "concatProject": "concat · W_O",
+    "layerOutput": "Multi-head attention output",
+    "patterns": {
+      "coreference": { "name": "Meaning & reference", "body": "Related words na, “it” thara pronouns na avu refer maado nouns jothe link maadutte." },
+      "previous": { "name": "Previous token", "body": "Prati word tanna hindina word na nodutte – phrases, order track maadoke help." },
+      "first": { "name": "First token", "body": "Bere yaava word useful illadiddaga attention modalina token mele nilluttade." },
+      "local": { "name": "Local window", "body": "Hattira iro words mele focus; dooravaadante attention kadime aagutte." },
+      "self": { "name": "Self focus", "body": "Prati word hecchaagi tannanne nodi, swanta artha kaapadutte." },
+      "content": { "name": "Content words", "body": "Nouns, verbs, adjectives na nodutte, “the”, “on” thara words skip maadutte." },
+      "longRange": { "name": "Long range", "body": "Doorada words na ishta padutte, sentence start mattu end na connect maadutte." },
+      "diffuse": { "name": "Diffuse (pure Q·K)", "body": "Pattern bias illa – random weights inda raw query–key match maatra, adakke noisy aagi kaanutte." }
+    },
+    "concepts": {
+      "why": { "title": "Yaake tumba heads?", "body": "Ondu head ondu saari ondu thara relationship mele maatra focus maadbahudu. Tumba heads grammar, artha, position ellanna parallel aagi hudukutte." },
+      "split": { "title": "Dimensions bhaagisodu", "body": "d_model = 512, 8 heads andre, prati head 64 dimensions jothe kelsa maadutte. Ottu kelsa ashte." },
+      "concat": { "title": "Heads combine maadodu", "body": "Head outputs na join maadi W_O matrix inda mix maadtaare, mundina layer ge ella perspectives ondhe saari sigtave." },
+      "cost": { "title": "Real models alli heads", "body": "GPT-2 small alli 12 layers, prati ondaralli 12 heads – ottu 144 heads, prati ondakku bere pattern." }
+    },
+    "takeaways": {
+      "0": "Multi-head attention tumba attention heads na parallel aagi odisutte.",
+      "1": "Bere bere heads bere bere patterns kalitkoLLtave: order, artha, reference, position.",
+      "2": "Head outputs na join maadi matte d_model ge project maadtaare."
+    }
+  },
+  "ffn": {
+    "inputTitle": "Ondu token choose maadi",
+    "inputBody": "Feed-forward network ondu saari ondu token mele kelsa maadutte. Yaava token na vector kalisbeku anta choose maadi.",
+    "diagramTitle": "“{{token}}” ge network",
+    "diagramBody": "Purple lines positive weights, cyan negative. Animated lines ee token na strong signals na tagondu hogtave. Values nodoke hidden neuron mele hover maadi.",
+    "diagramAria": "{{inputs}} inputs, {{activation}} use maado {{hidden}} hidden neurons, {{inputs}} outputs iro neural network diagram",
+    "diagramHint": "Dashed hollow neurons inactive (output ≈ 0).",
+    "inputLayer": "Input ({{n}})",
+    "hiddenLayer": "Hidden ({{n}})",
+    "outputLayer": "Output ({{n}})",
+    "moreNeurons": "+{{n}} innu",
+    "pre": "activation ge modalu",
+    "post": "activation aada mele",
+    "activeNeurons": "Ee token ge {{total}} hidden neurons alli {{active}} active aagive.",
+    "neuronDots": "nimma hidden neurons",
+    "stats": { "input": "Input size", "hidden": "Hidden size", "ratio": "Expansion", "params": "Parameters" },
+    "activationTitle": "Activation function: {{name}}",
+    "activationChartAria": "Iga iro neurons plot maadida {{name}} activation function chart",
+    "activations": {
+      "relu": "ReLU positive values na itkondu negatives na zero maadutte. Simple, fast, aadre neurons “sattu hogbahudu”.",
+      "gelu": "GELU, GPT, BERT use maado ReLU na smooth version. Chikka negative values swalpa pass aagtave.",
+      "silu": "SiLU (Swish) = x · sigmoid(x). GELU thara smooth; LLaMA thara models alli use aagutte.",
+      "tanh": "Tanh values na −1…1 olage oththutte. HaLe networks alli common, modern Transformer MLPs alli rare."
+    },
+    "stepsTitle": "Olage enu aagutte",
+    "steps": {
+      "expand": "Linear layer {{d}} → {{h}} dimensions ge expand maadutte",
+      "activate": "{{name}} activation non-linearity add maadutte",
+      "project": "Linear layer matte {{d}} dimensions ge tarutte",
+      "residual": "Input na matte add maadi (residual) normalise maadi"
+    },
+    "concepts": {
+      "linear": { "title": "Linear layers", "body": "Linear layer vector na weight matrix inda multiply maadi bias add maadutte. Ella dimensions na mix maadi re-weight maadbahudu." },
+      "activation": { "title": "Activation functions", "body": "Non-linear activation illa andre, jodisida linear layers ella ondhe aagbidtave. Activations complex patterns kalitkoLLoke help maadtave." },
+      "relu": { "title": "ReLU", "body": "max(0, x): negatives zero aagtave. Neurons na full on illa off maadutte." },
+      "gelu": { "title": "GELU", "body": "Inputs positive aagiro chance mele weigh maado smooth curve. GPT-2, BERT na default." },
+      "hidden": { "title": "Hidden dimensions", "body": "Hidden layer saamaanyavaagi d_model ginta 4× agala, knowledge store maadoke jaaga kodutte – model na hecchina parameters illi irtave." },
+      "projection": { "title": "Output projection", "body": "Eradane linear layer vector na matte d_model ge tarutte, aamele input ge add maadi mundina block ge kaLisbahudu." }
+    },
+    "takeaways": {
+      "0": "Attention aada mele MLP prati token na pratyekavaagi process maadutte.",
+      "1": "Adu expand maadi, GELU thara activation apply maadi, matte project maadutte.",
+      "2": "Transformer na hecchina parameters mattu knowledge MLP layers alli ide."
+    }
+  },
+  "architecture": {
+    "inputTitle": "Nimma sentence",
+    "diagramTitle": "Full model",
+    "diagramBody": "Explanation mattu aa stage alli nimma sentence hege ide anta live aagi nodoke yaava block na aadru click maadi. Input inda prediction varege data follow maadoke play otti.",
+    "diagramAria": "Click maadbahudaada parts iro Transformer architecture diagram",
+    "playFlow": "Data flow play maadi",
+    "learnMore": "Module open maadi",
+    "variants": { "decoder": "GPT (decoder maatra)", "encdec": "Original (encoder–decoder)" },
+    "labels": {
+      "input": "Input text",
+      "tokenizer": "Tokenizer",
+      "embedding": "Token embedding",
+      "positional": "Positional enc.",
+      "attention": "Masked multi-head attention",
+      "addnorm": "Add & Norm",
+      "ffn": "Feed-forward network",
+      "linear": "Linear (output layer)",
+      "softmax": "Softmax",
+      "output": "Mundina token probabilities",
+      "crossAttention": "Cross-attention",
+      "encInput": "Source text",
+      "decInput": "Target text (shifted)",
+      "embPos": "Embedding + position",
+      "selfAttention": "Multi-head attention",
+      "maskedAttention": "Masked multi-head attention",
+      "blockN": "Transformer block × {{n}}",
+      "encoderN": "Encoder × N",
+      "decoderN": "Decoder × N",
+      "residual": "residual connections",
+      "encoderOutput": "encoder output (K, V)"
+    },
+    "concepts": {
+      "input": { "title": "Input text", "body": "Ella raw text inda shuru aagutte – nimma prompt illa sentence." },
+      "tokenizer": { "title": "Tokenizer", "body": "Text na tokens aagi bhaagisi, prati ondanna vocabulary ID aagi badalisutte." },
+      "embedding": { "title": "Token embedding", "body": "Prati token ID ge kalitiro vector tegeyutte. Illi artha model olage barutte." },
+      "positional": { "title": "Positional encoding", "body": "Word order model ge gottaagli anta prati vector ge position signal add maadutte." },
+      "attention": { "title": "Multi-head self-attention", "body": "Prati token bere tokens inda info collect maadutte. GPT style models alli causal mask future nodoke bidalla." },
+      "addnorm": { "title": "Add & Norm", "body": "Block na input na adara output ge add maadi (residual connection) normalise maadtaare. Deep networks training stable aagirli anta idu help maadutte." },
+      "ffn": { "title": "Feed-forward network", "body": "Prati token ge pratyekavaagi apply aago chikka two-layer MLP – processing power mattu stored knowledge add maadutte." },
+      "linear": { "title": "Linear output layer", "body": "Konaya token na final vector na vocabulary alli prati token ge ondu score (logit) aagi badalisutte." },
+      "softmax": { "title": "Softmax", "body": "Logits na ottu 100% barovantha probabilities aagi badalisutte." },
+      "output": { "title": "Next-token prediction", "body": "Probabilities inda (temperature, top-k, top-p jothe) ondu token select aagi, text ge add aagi, full process matte nadeyutte." },
+      "crossAttention": { "title": "Cross-attention", "body": "Encoder–decoder models alli, decoder na queries encoder na keys, values na nodtave – heege translation model source sentence na odutte." }
+    },
+    "live": {
+      "title": "Nimma sentence illi",
+      "shape": "Shape:",
+      "attention": "{{h}} heads, prati ondu {{n}} × {{n}} attention map (head 1 torisiddivi):",
+      "addnorm": "Residual + LayerNorm prati vector na mean 0, variance 1 alli itkolutte:",
+      "ffn": "Prati token ge {{d}} → {{h}} → {{d}} dimensions:",
+      "linear": "{{d}} numbers → {{v}} logits. Top scores:"
+    },
+    "sizeTitle": "Nimma model eshtu dodda?",
+    "sizeBody": "Yaava module alli aadru layers, heads illa d_model badalisi parameters hege beLeyutte anta nodi – aamele real models jothe compare maadi.",
+    "paramsPerLayer": "Parameters / layer",
+    "totalParams": "Total (blocks)",
+    "models": { "model": "Model", "params": "Parameters", "yours": "Nimma lab model" },
+    "takeaways": {
+      "0": "Transformer attention + feed-forward layers na ondhe thara blocks na jodisutte.",
+      "1": "Residual connections, normalisation deep stacks na train maadoke saadhya maadtave.",
+      "2": "GPT style models decoder maatra use maadtave; original alli encoder kooda ittu."
+    }
+  },
+  "prediction": {
+    "inputTitle": "Context",
+    "inputBody": "Nimma text aada mele enu barutte anta model predict maadutte. Sentence na ardhadalli nillisi try maadi.",
+    "predict": "Predict (sample)",
+    "greedy": "Tumba likely",
+    "append": "Sentence ge add maadi",
+    "generate": "{{n}} tokens generate maadi",
+    "stop": "Stop",
+    "chosen": "Choose aada token",
+    "history": "Generate aagiddu",
+    "clearHistory": "Generated history clear maadi",
+    "samplingTitle": "Sampling settings",
+    "chartTitle": "Mundina token probabilities",
+    "chartAria": "Mundina token probabilities bar chart. Tumba likely: “{{top}}”, {{pct}}%.",
+    "chartHint": "Grey bars na top-k illa top-p remove maadide. Aa token choose maadoke colour bar click maadi.",
+    "afterTemperature": "Temperature aada mele",
+    "afterFiltering": "Top-k / top-p aada mele",
+    "removedByK": "Top-k remove maadtu",
+    "removedByP": "Top-p remove maadtu",
+    "source": {
+      "ngram": "Simulated logits: ee context lab na chikka phrase table alli iro ondu pattern ge match aagutte.",
+      "category": "Simulated logits: ee thara word aada mele saamaanyavaagi baro words inda choose maadiddu.",
+      "generic": "Simulated logits: specific pattern sikkilla, adakke common words suggest maadtidivi."
+    },
+    "stats": { "candidates": "Candidates", "keptK": "Top-k itkondiddu", "keptP": "Top-p itkondiddu", "entropy": "Uncertainty" },
+    "tempTitle": "Temperature enu maadutte",
+    "tempBody": "Ade logits mooru temperatures alli. Kammi temperature distribution na sharp maadutte; jaasti temperature flat maadutte.",
+    "tempLabels": { "low": "focused", "mid": "balanced", "high": "creative" },
+    "tableTitle": "Ella candidates",
+    "table": { "token": "Token", "status": "Status", "kept": "Itkondiddu" },
+    "concepts": {
+      "logits": { "title": "Logits", "body": "Output layer vocabulary alli prati token ge ondu raw score kodutte. Jaasti score = mundina token aagoke jaasti chance." },
+      "temperature": { "title": "Temperature", "body": "Softmax ge modalu logits na temperature inda divide maadtaare. T < 1 andre top token dominate maadutte; T > 1 andre rare tokens gu chance sigutte." },
+      "topk": { "title": "Top-k", "body": "Jaasti probability iro k tokens na maatra itkondu matte normalise maadi. Tumba unlikely words select aagadante thadeyutte." },
+      "topp": { "title": "Top-p (nucleus)", "body": "Probabilities kooDisidre p barovantha tumba chikka token group itkoli. Model ge doubt iddaga group dodda aagutte." },
+      "sampling": { "title": "Sampling vs greedy", "body": "Greedy yaavaagloo top token choose maadutte (repeat aagutte). Sampling probability prakaara random aagi choose maadutte (variety sigutte)." },
+      "autoregressive": { "title": "Ondu saari ondu token", "body": "Choose aada token add aagi, full model matte odutte. Ee loop inda LLMs paragraphs bareyuttave." }
+    },
+    "takeaways": {
+      "0": "Saadhyaviro prati mundina token ge model ondu probability kodutte.",
+      "1": "Temperature, top-k, top-p choice eshtu creative illa safe aagirbeku anta control maadtave.",
+      "2": "LLMs ondu saari ondu token predict maadodanna repeat maadi text generate maadtave."
+    }
+  },
+  "playground": {
+    "resetAll": "Playground reset maadi",
+    "tabsLabel": "Playground views",
+    "tabs": { "tokens": "Tokens", "embeddings": "Embeddings", "attention": "Attention", "heads": "Heads", "prediction": "Prediction" },
+    "predictionHint": "Ondu bar click maadi aa token na nimma sentence ge add maadi, ella view update aagodanna nodi."
+  },
+  "about": {
+    "title": "Transformer AI Lab bagge",
+    "intro": "Transformers, large language models hege kelsa maadtave anta – raw text inda predict aago mundina word varege – torisuva ondu interactive, multilingual learning lab.",
+    "mission": { "title": "Namma goal", "body": "Beginners prati step na nodi, touch maadi, avarige comfortable aagiro bhaasheyalli modern AI na nijavaagi artha maadkoLLoke help maadodu." },
+    "simulation": {
+      "title": "Real maths, simulated model",
+      "body": "Ella nimma browser alli ondu chikka educational model jothe odutte, adakke instant aagirutte, offline alli kooda kelsa maadutte.",
+      "real": "Real: softmax, scaled dot-product attention, positional encoding, layer normalisation, activation functions, temperature, top-k, top-p.",
+      "simulated": "Simulated: tokenizer vocabulary, embedding, weight values, head pattern biases, mundina token logits. Ivu baro kade ella “Simulated” anta label maadiddivi."
+    },
+    "languages": { "title": "Aaru interface bhaashegaLu", "body": "Header inda yaavaaga beku aadru bhaashe badalisi – enu reload aagalla, nimma sentence yaavaagloo badalagalla, translate kooda aagalla." },
+    "accessibility": { "title": "Ellarigu accessible", "body": "Keyboard navigation, screen-reader labels, high-contrast light, dark themes, nimma system na reduced-motion setting na respect maado animation switch." },
+    "references": "References, innu odoke",
+    "inspiration": "Polo Club of Data Science na Transformer Explainer na educational goals inda inspire aagiddu. Idu tannade design, implementation iro ondu independent project.",
+    "tech": "Idarinda build maadiddu",
+    "thanks": "Ella kadeyiro curious learners gaagi maadiddu."
+  }
+}

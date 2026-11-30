@@ -1,0 +1,647 @@
+{
+  "app": { "name": "Transformer AI Lab" },
+  "nav": {
+    "home": "Home",
+    "learn": "Kathukalaam",
+    "playground": "Playground",
+    "architecture": "Architecture",
+    "about": "Engala pathi",
+    "menu": "Menu",
+    "openMenu": "Menu-va open pannu",
+    "closeMenu": "Menu-va close pannu",
+    "mainNav": "Main navigation",
+    "moduleNav": "Module navigation",
+    "skipToContent": "Content-ku direct-a po"
+  },
+  "language": { "label": "Interface mozhi", "select": "Mozhiya choose pannunga" },
+  "theme": {
+    "toLight": "Light theme-ku maathu",
+    "toDark": "Dark theme-ku maathu",
+    "motionOn": "Animation-a on pannu",
+    "motionOff": "Animation-a off pannu"
+  },
+  "footer": {
+    "tagline": "Transformer epdi yosikudhu nu unga mozhiyilaye kathukonga.",
+    "paper": "Original paper-a padinga",
+    "simulatedNote": "Visualisations ellam oru chinna simulated model use pannudhu."
+  },
+  "sidebar": {
+    "modules": "Learning modules",
+    "progress": "Unga progress",
+    "progressLabel": "{{total}} modules-la {{done}} mudinjiruchu",
+    "visited": "Paathachu",
+    "resetProgress": "Progress-a reset pannu"
+  },
+  "common": {
+    "simulated": "Simulated",
+    "simulatedTooltip": "Indha numbers ellam unga browser-la odra oru chinna educational model-la irundhu varudhu, trained LLM-la irundhu illa. Maths unmaiyaanadhu; patterns easy-a theriyanum nu weights-a naanga set pannirukom.",
+    "moduleNumber": "Module {{number}}",
+    "takeaways": "Mukkiyamaana points",
+    "completed": "Mudinjiruchu",
+    "markComplete": "Mudinjadhu nu mark pannu",
+    "open": "Module-a open pannu",
+    "updating": "Update aagudhu…",
+    "loading": "Load aagudhu…",
+    "play": "Play",
+    "pause": "Pause",
+    "step": "Adutha step",
+    "reset": "Reset",
+    "restart": "Thirumba start pannu",
+    "next": "Adhutha",
+    "previous": "Munnadi",
+    "stepOf": "Step {{step}} / {{total}}",
+    "selectToken": "Oru token-a select pannunga",
+    "negative": "negative",
+    "positive": "positive"
+  },
+  "input": {
+    "label": "Unga sentence",
+    "placeholder": "Endha mozhiyilayum oru sentence type pannunga…",
+    "help": "Neenga maathunaa ella visualization-um automatic-a update aagum.",
+    "clear": "Text-a azhi",
+    "reset": "Default sentence-ku thirumbu",
+    "examples": "Examples"
+  },
+  "examples": {
+    "cat": "The cat sat…",
+    "hello": "Hello, how are you?",
+    "ai": "AI is changing…",
+    "fox": "Quick brown fox",
+    "attention": "Attention is all…",
+    "ta": "தமிழ்",
+    "kn": "ಕನ್ನಡ",
+    "hi": "हिन्दी",
+    "thanglish": "Thanglish",
+    "kanglish": "Kanglish"
+  },
+  "errors": {
+    "emptyInput": "Transformer kulla sentence epdi pogudhu nu paakka, oru sentence type pannunga.",
+    "tooManyTokens": "Unga text-la {{total}} tokens irukku. Speed-kaaga mudhal {{max}} mattum dhaan kaatrom.",
+    "renderTitle": "Indha page-a draw pannumbodhu edho thappu nadandhuruchu",
+    "renderBody": "Unga saved settings pazhasaa irukkalaam. App-a reset panna usually sari aayidum.",
+    "resetApp": "Reset panni reload pannu",
+    "notFoundTitle": "Page kedaikala",
+    "notFoundBody": "Indha page illa. Vaanga, thirumba kathukka polaam."
+  },
+  "settings": {
+    "title": "Model settings",
+    "reset": "Reset",
+    "dModel": "Embedding size (d_model)",
+    "numHeads": "Attention heads",
+    "numHeadsHint": "Ovvoru head-um words-a connect panna thanakkunu oru vazhiya kathukkudhu.",
+    "numLayers": "Layers",
+    "numLayersHint": "Ethana Transformer blocks onnu mela onnaa adukki vechirukkom.",
+    "viewLayer": "Layer kaattu",
+    "viewHead": "Head kaattu",
+    "causal": "Causal mask (GPT style)",
+    "causalHint": "On-la irundhaa, ovvoru word-um thannaiyum thanakku munnadi irukka words-aiyum mattum dhaan paakkum – left to right ezhudhura model maadhiri.",
+    "mlpHidden": "Hidden neurons",
+    "mlpHiddenHint": "Feed-forward network-oda hidden layer size. Real models kitta thatta 4 × d_model use pannum.",
+    "activation": "Activation function",
+    "temperature": "Temperature",
+    "temperatureHint": "Kammi = safe, predictable; adhigam = creative, random.",
+    "topK": "Top-k",
+    "topKHint": "Romba likely-aana k tokens-a mattum vechuko.",
+    "topP": "Top-p (nucleus)",
+    "topPHint": "Probabilities kootunaa p varra maadhiri, romba chinna token group-a vechuko."
+  },
+  "modules": {
+    "introduction": {
+      "title": "Transformer-ku oru intro",
+      "short": "Transformer na enna, adhu AI-a epdi maathuchu, RNN, LSTM-a epdi beat pannuchu.",
+      "intro": "ChatGPT, Gemini, Claude – ippo irukka mostly ella AI-kum pinnaadi Transformer nu oru neural network design dhaan irukku. Adhu yen special nu paapom."
+    },
+    "tokenization": {
+      "title": "Tokenization",
+      "short": "Text-a epdi tokens-a cut panni ID numbers-a maathuraanga.",
+      "intro": "Model-aala letters-a padikka mudiyaadhu. Mudhalla unga text-a tokens nu chinna chinna pieces-a pirikkuvaanga, ovvoru token-kum oru ID number kedaikkum."
+    },
+    "embeddings": {
+      "title": "Embeddings",
+      "short": "Ovvoru token-um meaning-aiyum position-aiyum pidikkira number vector-a epdi maarudhu.",
+      "intro": "Ovvoru token ID-um numbers list-a – oru vector-a – maarudhu. Similar words-ku similar vectors; ovvoru word enga irukku nu oru position signal sollum."
+    },
+    "selfAttention": {
+      "title": "Self-Attention",
+      "short": "Context purinjukka ovvoru word-um matha words-a epdi paakkudhu.",
+      "intro": "Self-attention ovvoru word-um suthi irukka words-la irundhu info collect panna help pannudhu. Ippadi dhaan “it” na “the cat” nu model-ku puriyudhu."
+    },
+    "multiHead": {
+      "title": "Multi-Head Attention",
+      "short": "Neraya attention heads, ovvonnum vera vera relationship-a kandupidikkum.",
+      "intro": "Oru attention pattern-ku badhila, Transformer neraya heads-a ore nerathula odavidudhu. Ovvoru head-um vera edhaiyo notice panna kathukkum."
+    },
+    "feedForward": {
+      "title": "Feed-Forward Network",
+      "short": "Attention-ku apparam ovvoru token-aiyum process pannra chinna neural network.",
+      "intro": "Attention words-ku naduvula info-va mix panna apparam, oru feed-forward network (MLP) ovvoru token-aiyum thaniya yosikkum."
+    },
+    "architecture": {
+      "title": "Transformer Architecture",
+      "short": "Full picture: ovvoru block-um, avanga epdi connect aagudhu, data epdi flow aagudhu.",
+      "intro": "Ippo ellathaiyum serthu paapom. Endha block-aiyum click panni adhu enna pannudhu nu paarunga, illa play press panni unga sentence model kulla travel pannradha paarunga."
+    },
+    "prediction": {
+      "title": "Next-Token Prediction",
+      "short": "Probability, temperature, top-k, top-p vechu LLM adutha word-a epdi choose pannudhu.",
+      "intro": "Kadaisila, possible-aana ovvoru adutha token-kum model oru probability kudukkum. Edhu select aaganum nu sampling settings decide pannum."
+    },
+    "playground": {
+      "title": "Transformer Playground",
+      "short": "Ella tools-um ore idathula: endha setting-a maathunaalum ellame update aagradha paarunga.",
+      "intro": "Free-a experiment pannunga. Sentence type pannunga, model settings maathunga, tokens, embeddings, attention heads, predictions ellathaiyum side by side explore pannunga."
+    }
+  },
+  "illustrations": {
+    "introduction": "Illustration: Transformer block kulla poi veliya varra tokens",
+    "tokenization": "Illustration: colour tokens, ID numbers-a pirichcha oru sentence",
+    "embeddings": "Illustration: vector space-la points-a irukka words, similar words pakkathula",
+    "selfAttention": "Illustration: ‘it’ word munnadi irukka words-ku attention lines anuppudhu",
+    "multiHead": "Illustration: vera vera pattern-oda naalu chinna attention heatmaps",
+    "feedForward": "Illustration: input, hidden, output neurons irukka chinna neural network",
+    "architecture": "Illustration: embedding-la irundhu softmax varaikkum adukkuna Transformer blocks",
+    "prediction": "Illustration: adutha word probabilities-oda bar chart",
+    "playground": "Illustration: sliders, text box, heatmap irukka workspace"
+  },
+  "home": {
+    "eyebrow": "Interactive · Visual · Multilingual",
+    "title": "Transformer Epdi Yosikudhu Nu Purinjukonga",
+    "subtitle": "Interactive visualizations moolama, modern AI pinnaadi irukka technology-a explore pannunga.",
+    "startLearning": "Kathukka Start Pannunga",
+    "exploreTransformer": "Transformer-a Explore Pannunga",
+    "heroDiagramAria": "Animated diagram: unga words tokens-a maari, embedding vectors-a maari, attention, neural network vazhiya poi, adutha word probabilities-a maarudhu.",
+    "stages": {
+      "embedding": "Embeddings",
+      "attention": "Self-attention",
+      "mlp": "Feed-forward",
+      "output": "Adutha token probabilities"
+    },
+    "tryTitle": "Try pannunga: unga words tokens-a maarradha paarunga",
+    "tryBody": "Edhavadhu type pannunga. Mela irukka preview-um keezha irukka tokens-um type pannumbodhe update aagum.",
+    "nextGuess": "Adutha token guess",
+    "openPlayground": "Playground-la open pannu",
+    "howTitle": "Transformer unga sentence-a epdi padikkudhu",
+    "how": {
+      "tokenize": { "title": "Tokenize", "body": "Text-a tokens-a – words illa word pieces-a – pirichu, ovvonnukum oru ID kudukkum." },
+      "embed": { "title": "Embed", "body": "Ovvoru ID-um oru number vector-a maarum, kooda adhoda position signal-um." },
+      "attend": { "title": "Attend", "body": "Self-attention ovvoru token-um matha tokens-la irundhu context collect panna vidum." },
+      "predict": { "title": "Predict", "body": "Final vectors adutha token-oda probabilities-a maarum." }
+    },
+    "modulesTitle": "Learning path",
+    "modulesBody": "Mudhal idea-la irundhu full model varaikkum, onbadhu hands-on modules."
+  },
+  "intro": {
+    "what": {
+      "title": "Transformer na enna?",
+      "body": "Transformer oru vagai neural network – full sequence-aiyum ore nerathula padichu, endha parts onnukonnu connected nu kathukkum. 2017-la “Attention Is All You Need” paper-la idha introduce pannaanga."
+    },
+    "keyIdea": {
+      "title": "Main idea: attention",
+      "body": "Word word-a padikkaama, ovvoru word-um matha ovvoru word-aiyum direct-a “paathu” adhu evlo important nu decide pannum. Idhu dhaan self-attention."
+    },
+    "pipeline": {
+      "title": "Text-la irundhu prediction varaikkum",
+      "body": "Text → tokens → vectors → attention + chinna neural networks-oda neraya layers → adutha token probabilities. Indha lab-la ovvoru module-um oru step-a explain pannum."
+    },
+    "why": {
+      "title": "Transformer yen mukkiyam",
+      "body": "Pazhaya models-a block panna problems-a Transformer solve pannuchu, adhu billions of parameters varaikkum valarum.",
+      "parallel": { "title": "Fast, parallel training", "body": "Ella words-um ore nerathula process aagradhaala, GPUs romba periya text-la train pannalaam." },
+      "longRange": { "title": "Long-range purinjukkradhu", "body": "Endha word-um endha word-oda-vum direct-a connect aagalaam, evlo dooram irundhaalum." },
+      "scale": { "title": "Size koodum bodhu better aagum", "body": "Adhiga data-la train panna periya models innum innum better aachu – adhu dhaan inniku irukka LLMs." },
+      "transfer": { "title": "Oru model, neraya velai", "body": "Pretrained Transformer-a translation, chat, coding, search-nu neraya vishayathukku adapt pannalaam." }
+    },
+    "timeline": {
+      "title": "NLP-oda evolution",
+      "body": "Language AI epdi valarndhuchu nu paakka oru milestone-a click pannunga.",
+      "items": {
+        "rules": { "year": "1950s–80s", "title": "Rule-based systems", "body": "Experts grammar rules, dictionaries ellam kaiyaala ezhudhunaanga. Edhavadhu unexpected-a vandhaa system odanjidum." },
+        "statistical": { "year": "1990s", "title": "Statistical NLP", "body": "Periya text collections-la word sequences (n-grams) count panni, usually adutha-a enna varum nu models guess pannuchu." },
+        "word2vec": { "year": "2013", "title": "Word embeddings", "body": "Word2Vec words-ku vectors kathukkichu, ‘king’, ‘queen’ pakkathula vandhuchu. Meaning geometry aachu." },
+        "seq2seq": { "year": "2014", "title": "RNN & LSTM seq2seq", "body": "Recurrent networks oru time-ku oru word padichu memory-a munnaadi kondu ponuchu. Translation-ku nalla irundhuchu, aana slow, periya text-la marandhidum." },
+        "attention": { "year": "2015", "title": "Attention vandhuchu", "body": "Bahdanau and team, decoder ella input words-aiyum ‘thirumbi paakka’ vechaanga – memory problem neraya solve aachu." },
+        "transformer": { "year": "2017", "title": "Transformer", "body": "“Attention Is All You Need” recurrence-a full-a thookiduchu. Attention, feed-forward layers mattum – fast, parallel, powerful." },
+        "pretrained": { "year": "2018", "title": "BERT & GPT", "body": "Models-a mudhalla periya text-la pretrain panni, apparam fine-tune pannaanga. BERT rendu side-um padichuchu; GPT adutha word-a predict pannuchu." },
+        "scale": { "year": "2020", "title": "GPT-3, scaling", "body": "175 billion parameters-oda GPT-3, prompt-la konjam examples kuduthaale pudhu tasks panniduchu." },
+        "chat": { "year": "2022", "title": "Chat assistants", "body": "Instruction tuning, human feedback ellam serndhu LLMs-a ChatGPT, Claude maadhiri helpful assistants-a maathuchu." },
+        "multimodal": { "year": "2023+", "title": "Multimodal & multilingual", "body": "Ippo irukka Transformers images, audio, code, Tamil, Kannada, Hindi-nu neraya languages handle pannudhu." }
+      }
+    },
+    "compare": {
+      "title": "RNN vs LSTM vs Transformer",
+      "body": "Ovvoru model-um sentence-a epdi padikkudhu nu paakka play press pannunga. Ovvoru box-la irukka percentage, andha word ippo irukka step-la innum evlo influence pannudhu nu kaattum.",
+      "rnn": "RNN",
+      "lstm": "LSTM",
+      "transformer": "Transformer",
+      "cellState": "cell state (long-term memory)",
+      "parallelNote": "Ella words-um 1 parallel step-la",
+      "sequentialNote": "Onnu onnaa: step {{step}}",
+      "stepOf": "Word {{step}} / {{total}}",
+      "aria": "‘The cat that I saw was tired’ sentence-a RNN, LSTM, Transformer padikkradha compare pannudhu.",
+      "caption": "‘tired’ varumbodhu RNN ‘cat’-a seekiram marandhidum. LSTM konjam neram nyabagam vechukkum. Transformer attention vechu ‘tired’-a direct-a ‘cat’-oda connect pannidum."
+    },
+    "table": {
+      "caption": "RNN, LSTM, Transformer models comparison",
+      "feature": "Feature",
+      "rows": {
+        "processing": { "label": "Epdi padikkum", "rnn": "Oru time-ku oru word", "lstm": "Oru time-ku oru word, gates-oda", "transformer": "Ella words-um ore nerathula" },
+        "longRange": { "label": "Long-range links", "rnn": "Weak – memory seekiram poyidum", "lstm": "Better – cell state info-va kaappaathum", "transformer": "Strong – endha words-ku naduvulayum direct attention" },
+        "speed": { "label": "Training speed", "rnn": "Slow", "lstm": "Slow", "transformer": "GPU-la fast" },
+        "memory": { "label": "Main weakness", "rnn": "Vanishing gradients", "lstm": "Innum sequential, scale panna kashtam", "transformer": "Cost sequence length² aa valarum" },
+        "parallel": { "label": "Parallel processing", "rnn": "Illa", "lstm": "Illa", "transformer": "Aamaa" },
+        "use": { "label": "Inniku usual use", "rnn": "Romba chinna illa streaming models", "lstm": "Speech, time series", "transformer": "LLMs, translation, vision – kitta thatta ellame" }
+      }
+    },
+    "apps": {
+      "title": "Transformer enga ellam use aagudhu",
+      "body": "Ore architecture, aachariyama neraya applications-a run pannudhu.",
+      "items": {
+        "chat": { "title": "Chat assistants", "body": "ChatGPT, Gemini, Claude maadhiri pesura AI." },
+        "translation": { "title": "Translation", "body": "English, Tamil, Kannada, Hindi-nu languages naduvula translate pannradhu." },
+        "summarization": { "title": "Summary", "body": "Periya documents-a chinna summary-a maathradhu." },
+        "code": { "title": "Code generation", "body": "Programs ezhudhradhu, explain pannradhu." },
+        "search": { "title": "Search", "body": "Search query-oda unmaiyaana meaning-a purinjukkradhu." },
+        "speech": { "title": "Speech", "body": "Speech recognition, text-to-speech." },
+        "vision": { "title": "Vision", "body": "Vision Transformers image patches-a tokens maadhiri paakkum." },
+        "science": { "title": "Science", "body": "Protein structure prediction, drug discovery." }
+      }
+    },
+    "takeaways": {
+      "0": "Transformer ella tokens-aiyum parallel-a padichu, attention vechu connect pannum.",
+      "1": "RNN, LSTM-oda long-range memory problem-a attention solve pannudhu.",
+      "2": "Idhe design dhaan chatbots, translation, coding tools ellathaiyum run pannudhu."
+    }
+  },
+  "tokenization": {
+    "inputTitle": "Text type pannunga",
+    "inputBody": "Endha mozhiyilayum sentence type pannunga. Live update on-la irundhaa type pannumbodhe tokens maarum; off panna Tokenize button use pannunga.",
+    "liveUpdate": "Live update",
+    "tokenize": "Tokenize pannu",
+    "pending": "Innum tokenize aagala – Tokenize press pannunga.",
+    "outputTitle": "Tokens",
+    "outputBody": "Ovvoru colour block-um oru token. Dot (·) na andha token-oda space. Details-ku token-a click pannunga.",
+    "showIds": "Token IDs kaattu",
+    "tokenListLabel": "{{count}} tokens",
+    "tokenAria": "Token {{index}}: “{{text}}”, ID {{id}}",
+    "stats": { "tokens": "Tokens", "characters": "Characters", "words": "Words", "ratio": "Token-ku characters" },
+    "detail": { "position": "Position", "id": "Token ID", "type": "Type", "chars": "Characters", "why": "Yen indha token?" },
+    "kinds": { "word": "Full word", "subword": "Word piece", "number": "Number", "punct": "Punctuation", "space": "Space" },
+    "reasons": {
+      "common": "“{{text}}” common word, adhanaala vocabulary-la adhukku thani entry irukku.",
+      "short": "“{{text}}” chinnadhu, oru token-laye adangidum.",
+      "prefix": "“{{text}}” oru common prefix, periya word-la irundhu pirichadhu.",
+      "stem": "“{{text}}” periya word-oda main part (stem).",
+      "chunk": "“{{text}}” oru rare word-oda piece. Rare words-a chinna pieces vechu build pannuvaanga.",
+      "suffix": "“{{text}}” -ing, -tion maadhiri oru common ending (suffix).",
+      "shortIndic": "“{{text}}” Indian script-la oru chinna word, oru token-a vechirukkom.",
+      "grapheme": "“{{text}}” Indian-script word-oda letters (graphemes) group. Indha scripts usually adhiga tokens-a pirium.",
+      "number": "“{{text}}” – numbers-a moonu moonu digits-a pirippaanga.",
+      "contraction": "“{{text}}” ’s, ’re maadhiri English contraction ending.",
+      "punct": "“{{text}}” punctuation; adhukku thani token kedaikkum.",
+      "space": "Extra space thani token-a aagum."
+    },
+    "explainTitle": "Token by token explanation",
+    "explainBody": "Tokenizer unga text-a yen ippadi cut pannuchu nu paarunga.",
+    "table": { "token": "Token", "id": "ID", "explanation": "Explanation" },
+    "strategiesTitle": "Tokenize panna moonu vazhi",
+    "strategiesBody": "Vera vera methods unga text-ku ethana tokens kudukkudhu nu compare pannunga.",
+    "strategies": {
+      "character": { "name": "Character-level", "body": "Ovvoru character-um oru token. Vocabulary chinnadhu, aana sequences romba neelamaagum." },
+      "word": { "name": "Word-level", "body": "Ovvoru word-um oru token. Sequences chinnadhu, aana vocabulary periya-a aagum, theriyaadha words vandhaa break aagum." },
+      "subword": { "name": "Subword (BPE)", "body": "Modern LLMs idhaan use pannudhu: common words full-a, rare words pieces-a. Rendulayum best." }
+    },
+    "concepts": {
+      "token": { "title": "Token na enna?", "body": "Token na text-oda chinna unit – oru word, word-oda part, number illa punctuation. LLMs letters illa, tokens-a dhaan padikkum, ezhudhum." },
+      "subword": { "title": "Yen subwords?", "body": "“transform” + “ers” maadhiri therinja pieces-a join panni, fixed vocabulary endha word-aiyum – pudhu words-aiyum – handle pannum." },
+      "vocab": { "title": "Vocabulary", "body": "Tokenizer kitta fixed token list irukku. GPT-2 vocabulary-la {{size}} entries; indha lab adhe size vocabulary-a simulate pannudhu." },
+      "ids": { "title": "Token IDs", "body": "Ovvoru token-um oru number-oda map aagum. Model indha numbers-a mattum dhaan paakkum. Inga kaatra IDs simulated, real GPT-2 IDs illa." }
+    },
+    "takeaways": {
+      "0": "Model process pannradhukku munnaadi text-a tokens-a pirippaanga.",
+      "1": "Common words oru token; rare words neraya pieces.",
+      "2": "Ore meaning-ku, English-a vida Indian language text-ku adhiga tokens thevaipadum."
+    }
+  },
+  "embeddings": {
+    "inputTitle": "Sentence, token",
+    "sumTitle": "“{{token}}” epdi vector-a maarudhu",
+    "sumBody": "Token embedding (word-oda meaning) kooda positional encoding (adhu enga irukku) add aagum. Ovvoru cell-um {{d}} dimensions-la onnu. Value paakka cell mela hover pannunga.",
+    "tokenVector": "Token embedding",
+    "positionVector": "Positional encoding (position {{pos}})",
+    "inputVector": "Transformer-oda input",
+    "matrixTitle": "Embedding matrix",
+    "matrixBody": "Ippo unga sentence oru number table: {{n}} tokens × {{d}} dimensions. Token-a select panna oru row-va click pannunga.",
+    "rowAria": "“{{token}}” token-oda input vector",
+    "spaceTitle": "Embedding space",
+    "spaceBody": "Neenga paakkaradhukkaaga vectors-a neraya dimensions-la irundhu 2-D-ku (PCA vechu) kuraichirukkom. Related meaning irukka words pakkathula vizhum.",
+    "spaceAria": "Rendu dimensions-ku project panna token embeddings-oda scatter plot",
+    "spaceHint": "Category paakka point mela hover pannunga; select panna token-a click pannunga.",
+    "legendToken": "Unga tokens",
+    "legendRef": "Reference words",
+    "showRefs": "Reference words kaattu",
+    "similarTitle": "Romba similar tokens",
+    "similarBody": "“{{token}}” kum matha tokens-kum naduvula cosine similarity (1 = ore direction, 0 = sambandham illa).",
+    "peTitle": "Positional encoding",
+    "peBody": "Attention-ku thaanaa word order theriyaadhu. Vera vera frequency-la sine, cosine waves ovvoru position-kum unique fingerprint kudukkum.",
+    "peHeatmap": "Position, dimension vaariya encoding values",
+    "peHeatmapAria": "{{rows}} positions, {{dims}} dimensions-oda positional encoding heatmap",
+    "peHeatmapHint": "Rows na positions, columns na dimensions. Wave paakka oru column-a click pannunga.",
+    "peWave": "Dimension {{dim}}-oda wave",
+    "peWaveAria": "Dimension {{dim}}-oda positional encoding wave line chart",
+    "peWaveHint": "Indha dimension {{fn}}-a frequency {{freq}}-la use pannudhu. Dots unga tokens-oda positions; dashed line compare panna dimension {{other}}.",
+    "dimension": "Dimension",
+    "categories": {
+      "animal": "animal", "person": "aal", "emotion": "feeling", "place": "idam", "food": "saapadu", "action": "action",
+      "pronoun": "pronoun", "function": "function word", "tech": "technology", "number": "number", "color": "colour",
+      "quality": "description", "time": "neram", "punct": "punctuation", "space": "space", "unknown": "therinja category illa"
+    },
+    "concepts": {
+      "token": { "title": "Token embeddings", "body": "Oru lookup table ovvoru token ID-kum kathukitta oru vector kudukkum. Training-la, ore maadhiri use aagura words-ku similar vectors kedaikkum." },
+      "vector": { "title": "Vectors meaning-a pidikkum", "body": "Indha space-la directions-kum meaning irukkalaam – nalla train aana models-la famous example: king − man + woman ≈ queen." },
+      "position": { "title": "Positional embeddings", "body": "Attention ella words-aiyum ore nerathula paakkradhaala, “dog bites man”, “man bites dog” vera vera-a irukka position info add pannuvaanga." },
+      "dimensions": { "title": "Embedding dimensions", "body": "Neenga paakka indha lab 8–64 dimensions use pannudhu. GPT-2 small 768 use pannudhu; periya models 10,000-ku mela." }
+    },
+    "takeaways": {
+      "0": "Ovvoru token-um oru number vector-a maarum.",
+      "1": "Similar words-ku similar vectors – meaning geometry aagudhu.",
+      "2": "Word order model-ku theriyanum nu positional encoding add pannuvaanga."
+    }
+  },
+  "attention": {
+    "inputTitle": "Unga sentence",
+    "walkthroughTitle": "Attention-a step by step paarunga",
+    "walkthroughBody": "Oru token-a select pannunga (diagram-oda left side-la click pannunga), apparam 7 steps-a play pannunga illa endha step-aiyum click pannunga.",
+    "showAll": "Ella steps-um kaattu",
+    "steps": {
+      "tokens": { "title": "Input tokens", "body": "Unga sentence-oda tokens-la irundhu start pannrom. Highlight aana token-a dhaan follow pannrom." },
+      "embeddings": { "title": "Token embeddings", "body": "Ovvoru token-um oru vector-a ulla varum: adhoda embedding + position (illa munnaadi layer-oda output)." },
+      "qkv": { "title": "Query, Key, Value", "body": "Moonu weight matrices ovvoru vector-aiyum Query (naan enna thedren?), Key (en kitta enna irukku?), Value (naan enna share pannuven?) aa maathum." },
+      "scores": { "title": "Attention scores", "body": "Select aana token-oda Query-a ovvoru Key-oda-vum dot product vechu compare pannuvaanga; numbers stable-a irukka √d-aala divide pannuvaanga." },
+      "softmax": { "title": "Softmax", "body": "Softmax scores-a 0-ku 1-ku naduvula irukka weights-a maathum, mothama 100%. Thadimana line = adhiga attention." },
+      "weighted": { "title": "Values-oda weighted sum", "body": "Ovvoru Value-aiyum adhoda weight-aala multiply panni, ellathaiyum koottuvaanga. Values-la irundhu flow aagura particles-a paarunga." },
+      "context": { "title": "Contextual representation", "body": "Result: token-ku oru pudhu vector – adhu kavanicha words-oda info-vum ippo adhula irukku." }
+    },
+    "cols": { "tokens": "Tokens", "query": "Query (Q)", "key": "Key (K)", "value": "Value (V)", "output": "Output" },
+    "masked": "masked",
+    "patternBias": "head bias",
+    "diagramAria": "“{{token}}” matha tokens-a epdi attend pannudhu nu kaatra attention diagram",
+    "selectTokenAria": "“{{token}}”-oda attention-a follow pannu",
+    "diagramHint": "Line thickness, opacity attention strength-a kaattum. Score epdi calculate aachu nu paakka oru Key mela hover pannunga.",
+    "detail": {
+      "inputVector": "“{{token}}”-oda input vector",
+      "key": "Key token",
+      "score": "score",
+      "sum": "Σ weighted values = output",
+      "contextVector": "“{{token}}”-oda context vector",
+      "contextNote": "Ella heads-oda outputs-um serthu, input-oda add panni (residual), feed-forward network-ku munnaadi normalise pannuvaanga."
+    },
+    "heatmapTitle": "Attention heatmap",
+    "heatmapBody": "Ovvoru cell-um oru attention weight. Details-ku hover pannunga, diagram-la andha connection-a highlight panna click pannunga. Cells naduvula move panna arrow keys use pannunga.",
+    "heatmapAria": "{{count}} tokens-oda attention weights. Rows paakkura tokens, columns paakkapadra tokens.",
+    "showValues": "Percentages kaattu",
+    "weight": "Attention weight",
+    "rowsCols": "Row: paakkura token · Column: paakkapadra token",
+    "maskedLegend": "Masked (future token)",
+    "explain": {
+      "masked": "“{{to}}” apparam varradhaala “{{from}}” adha paakka mudiyaadhu. Causal mask future words-a maraikkudhu.",
+      "weak": "“{{from}}” “{{to}}”-a kitta thatta kandukkave illa ({{pct}}%).",
+      "self": "“{{from}}” thannaiye attend pannudhu ({{pct}}%), adhoda sondha meaning-a vechukka.",
+      "previous": "“{{from}}” thanakku munnaadi irukka word “{{to}}”-a paakkudhu ({{pct}}%). Indha head word order-a track pannudhu.",
+      "first": "“{{from}}” mudhal token “{{to}}”-a paakkudhu ({{pct}}%). Vera edhuvum mukkiyam illanaa heads mudhal token-la rest edukkum.",
+      "coreference": "“{{from}}” oru pronoun, adhu refer pannakkoodiya “{{to}}”-oda link aagudhu ({{pct}}%).",
+      "semantic": "Meaning related-a irukkradhaala “{{from}}” “{{to}}”-a attend pannudhu ({{pct}}%).",
+      "local": "“{{from}}” pakkathula irukka “{{to}}”-a attend pannudhu ({{pct}}%). Indha head neighbours mela focus pannudhu.",
+      "content": "Chinna function words-a skip panni, “{{from}}” content word “{{to}}”-a attend pannudhu ({{pct}}%).",
+      "longRange": "“{{from}}” dooraththula irukka “{{to}}” varaikkum thirumbi reach pannudhu ({{pct}}%).",
+      "generic": "Thannoda Query andha Key-oda evlo match aagudhu nu vechu, “{{from}}” “{{to}}”-ku {{pct}}% attention kudukkudhu."
+    },
+    "formulaTitle": "Attention formula",
+    "formulaBody": "Q·Kᵀ ovvoru query-aiyum ovvoru key-oda compare pannum. √dₖ-aala divide pannaa scores nalla range-la irukkum. Softmax ovvoru row-vaiyum weights-a maathum, V-aala multiply pannaa values mix aagum.",
+    "simulationNote": "Indha simulation-la Q/K/V weights random (train pannala), adhanaala ovvoru head-um real trained heads kathukkura pattern maadhiri oru chinna, theriyura bias-a add pannudhu. Score = α · q·k/√d + head bias.",
+    "concepts": {
+      "query": { "title": "Query – naan enna thedren?", "body": "Oru word kekkura question maadhiri: “it” kekkudhu “naan endha noun pathi pesuren?”" },
+      "key": { "title": "Key – en kitta enna irukku?", "body": "Library book mela irukka label maadhiri. Nalla match kandupidikka queries-a keys-oda compare pannuvaanga." },
+      "value": { "title": "Value – naan enna share pannuven?", "body": "Match kedachadhum anuppura unmaiyaana info, attention alavukku." },
+      "mask": { "title": "Causal mask", "body": "GPT style models future words-a maraikkum; generate pannumbodhu oru word munnaadi vandhadha mattum dhaan use pannum." }
+    },
+    "takeaways": {
+      "0": "Ovvoru token-um oru Query, oru Key, oru Value create pannum.",
+      "1": "Attention weights softmax(Q·Kᵀ/√d)-la irundhu varum, eppovume mothama 100%.",
+      "2": "Ovvoru token-oda output-um ella Values-oda weighted mix – adhu dhaan context!"
+    }
+  },
+  "multihead": {
+    "inputTitle": "Unga sentence",
+    "gridTitle": "Ella {{n}} heads-um",
+    "gridBody": "Ovvoru chinna heatmap-um select aana layer-oda oru head. Inspect panna head-a click pannunga. Percentage andha head evlo focused nu sollum.",
+    "focusNote": "Ovvoru token-um correct-a oru token-a mattum paathaa focus = 100%; attention ellaarukkum samamaa paravunaa 0%.",
+    "headLabel": "Head {{n}}",
+    "selectedTitle": "Head {{n}}: {{name}}",
+    "compareTitle": "Rendu heads-a compare pannu",
+    "compareBody": "Rendu heads-a choose pannunga. Moonavadhu map avanga attention enga romba vera-a irukku nu kaattum.",
+    "headA": "Head A",
+    "headB": "Head B",
+    "difference": "Difference |A − B|",
+    "differenceSummary": "Heads {{a}}, {{b}} ovvoru cell-layum average-a {{pct}}% vera-a irukku – rendum vera vera relationships mela focus pannudhu.",
+    "concatTitle": "Concatenate, project",
+    "concatBody": "“{{token}}”-ku, {{h}} heads-la ovvonnum {{dh}}-dimension output kudukkum. Adha join panni W_O-aala multiply panni thirumba {{d}}-dimension vector edupaanga.",
+    "concatProject": "concat · W_O",
+    "layerOutput": "Multi-head attention output",
+    "patterns": {
+      "coreference": { "name": "Meaning & reference", "body": "Related words-a, “it” maadhiri pronouns-a adhu refer pannra nouns-oda link pannum." },
+      "previous": { "name": "Previous token", "body": "Ovvoru word-um thanakku munnaadi irukka word-a paakkum – phrases, order track panna help." },
+      "first": { "name": "First token", "body": "Vera endha word-um useful illanaa attention mudhal token-la nikkum." },
+      "local": { "name": "Local window", "body": "Pakkathula irukka words mela focus; dooram aaga aaga attention kuraiyum." },
+      "self": { "name": "Self focus", "body": "Ovvoru word-um mostly thannaiye paathu, sondha meaning-a kaappaathum." },
+      "content": { "name": "Content words", "body": "Nouns, verbs, adjectives-a paakkum, “the”, “on” maadhiri words-a skip pannum." },
+      "longRange": { "name": "Long range", "body": "Dooraththu words-a prefer pannum, sentence start-aiyum end-aiyum connect pannum." },
+      "diffuse": { "name": "Diffuse (pure Q·K)", "body": "Pattern bias illa – random weights-la irundhu raw query–key match mattum, adhanaala noisy-a theriyum." }
+    },
+    "concepts": {
+      "why": { "title": "Yen neraya heads?", "body": "Oru head oru time-ku oru vagai relationship mela mattum dhaan focus pannum. Neraya heads grammar, meaning, position ellathaiyum parallel-a thedum." },
+      "split": { "title": "Dimensions-a pirikkradhu", "body": "d_model = 512, 8 heads-na, ovvoru head-um 64 dimensions-oda velai seiyum. Mothama velai adhe dhaan." },
+      "concat": { "title": "Heads-a combine pannradhu", "body": "Head outputs-a join panni W_O matrix vechu mix pannuvaanga, adutha layer-ku ella perspectives-um ore nerathula kedaikkum." },
+      "cost": { "title": "Real models-la heads", "body": "GPT-2 small-la 12 layers, ovvonnulayum 12 heads – mothama 144 heads, ovvonnukum thani pattern." }
+    },
+    "takeaways": {
+      "0": "Multi-head attention neraya attention heads-a parallel-a odavidum.",
+      "1": "Vera vera heads vera vera patterns kathukkum: order, meaning, reference, position.",
+      "2": "Head outputs-a join panni thirumba d_model-ku project pannuvaanga."
+    }
+  },
+  "ffn": {
+    "inputTitle": "Oru token-a choose pannunga",
+    "inputBody": "Feed-forward network oru time-ku oru token mela velai seiyum. Endha token-oda vector-a anuppanum nu choose pannunga.",
+    "diagramTitle": "“{{token}}”-kaana network",
+    "diagramBody": "Purple lines positive weights, cyan negative. Animated lines indha token-oda strong signals-a kondu pogum. Values paakka hidden neuron mela hover pannunga.",
+    "diagramAria": "{{inputs}} inputs, {{activation}} use pannra {{hidden}} hidden neurons, {{inputs}} outputs irukka neural network diagram",
+    "diagramHint": "Dashed hollow neurons inactive (output ≈ 0).",
+    "inputLayer": "Input ({{n}})",
+    "hiddenLayer": "Hidden ({{n}})",
+    "outputLayer": "Output ({{n}})",
+    "moreNeurons": "+{{n}} innum",
+    "pre": "activation-ku munnaadi",
+    "post": "activation-ku apparam",
+    "activeNeurons": "Indha token-ku {{total}} hidden neurons-la {{active}} active-a irukku.",
+    "neuronDots": "unga hidden neurons",
+    "stats": { "input": "Input size", "hidden": "Hidden size", "ratio": "Expansion", "params": "Parameters" },
+    "activationTitle": "Activation function: {{name}}",
+    "activationChartAria": "Ippo irukka neurons plot panna {{name}} activation function chart",
+    "activations": {
+      "relu": "ReLU positive values-a vechukittu negatives-a zero aakkum. Simple, fast, aana neurons “sethu pogalaam”.",
+      "gelu": "GELU, GPT, BERT use pannra ReLU-oda smooth version. Chinna negative values konjam pass aagum.",
+      "silu": "SiLU (Swish) = x · sigmoid(x). GELU maadhiri smooth; LLaMA maadhiri models-la use aagudhu.",
+      "tanh": "Tanh values-a −1…1-kulla adakkum. Pazhaya networks-la common, modern Transformer MLPs-la rare."
+    },
+    "stepsTitle": "Ulla enna nadakkudhu",
+    "steps": {
+      "expand": "Linear layer {{d}} → {{h}} dimensions-a expand pannum",
+      "activate": "{{name}} activation non-linearity add pannum",
+      "project": "Linear layer thirumba {{d}} dimensions-ku kondu varum",
+      "residual": "Input-a thirumba add panni (residual) normalise pannu"
+    },
+    "concepts": {
+      "linear": { "title": "Linear layers", "body": "Linear layer vector-a weight matrix-aala multiply panni bias add pannum. Ella dimensions-aiyum mix panni re-weight pannalaam." },
+      "activation": { "title": "Activation functions", "body": "Non-linear activation illanaa, adukkuna linear layers ellam onnaave aayidum. Activations complex patterns kathukka help pannum." },
+      "relu": { "title": "ReLU", "body": "max(0, x): negatives zero aagum. Neurons-a full-a on illa off pannum." },
+      "gelu": { "title": "GELU", "body": "Inputs positive-a irukka chance-a vechu weigh pannra smooth curve. GPT-2, BERT-oda default." },
+      "hidden": { "title": "Hidden dimensions", "body": "Hidden layer usually d_model-a vida 4× agalamaa irukkum, knowledge store panna idam kudukkum – model-oda mostly parameters inga dhaan." },
+      "projection": { "title": "Output projection", "body": "Rendaavadhu linear layer vector-a thirumba d_model-ku kondu varum, apparam input-oda add panni adutha block-ku anuppalaam." }
+    },
+    "takeaways": {
+      "0": "Attention-ku apparam MLP ovvoru token-aiyum thaniya process pannum.",
+      "1": "Adhu expand pannum, GELU maadhiri activation apply pannum, thirumba project pannum.",
+      "2": "Transformer-oda mostly parameters-um knowledge-um MLP layers-la dhaan irukku."
+    }
+  },
+  "architecture": {
+    "inputTitle": "Unga sentence",
+    "diagramTitle": "Full model",
+    "diagramBody": "Explanation-um, andha stage-la unga sentence epdi irukku nu live-a paakka endha block-aiyum click pannunga. Input-la irundhu prediction varaikkum data-va follow panna play press pannunga.",
+    "diagramAria": "Click pannakkoodiya parts irukka Transformer architecture diagram",
+    "playFlow": "Data flow play pannu",
+    "learnMore": "Module-a open pannu",
+    "variants": { "decoder": "GPT (decoder mattum)", "encdec": "Original (encoder–decoder)" },
+    "labels": {
+      "input": "Input text",
+      "tokenizer": "Tokenizer",
+      "embedding": "Token embedding",
+      "positional": "Positional enc.",
+      "attention": "Masked multi-head attention",
+      "addnorm": "Add & Norm",
+      "ffn": "Feed-forward network",
+      "linear": "Linear (output layer)",
+      "softmax": "Softmax",
+      "output": "Adutha token probabilities",
+      "crossAttention": "Cross-attention",
+      "encInput": "Source text",
+      "decInput": "Target text (shifted)",
+      "embPos": "Embedding + position",
+      "selfAttention": "Multi-head attention",
+      "maskedAttention": "Masked multi-head attention",
+      "blockN": "Transformer block × {{n}}",
+      "encoderN": "Encoder × N",
+      "decoderN": "Decoder × N",
+      "residual": "residual connections",
+      "encoderOutput": "encoder output (K, V)"
+    },
+    "concepts": {
+      "input": { "title": "Input text", "body": "Ellame raw text-la irundhu dhaan start aagum – unga prompt illa sentence." },
+      "tokenizer": { "title": "Tokenizer", "body": "Text-a tokens-a pirichu, ovvonnaiyum vocabulary ID-a maathum." },
+      "embedding": { "title": "Token embedding", "body": "Ovvoru token ID-kum kathukitta vector-a edukkum. Inga dhaan meaning model kulla varudhu." },
+      "positional": { "title": "Positional encoding", "body": "Word order model-ku theriya ovvoru vector-kum position signal add pannum." },
+      "attention": { "title": "Multi-head self-attention", "body": "Ovvoru token-um matha tokens-la irundhu info collect pannum. GPT style models-la causal mask future-a paakka vidaadhu." },
+      "addnorm": { "title": "Add & Norm", "body": "Block-oda input-a adhoda output-oda add panni (residual connection) normalise pannuvaanga. Deep networks training stable-a irukka idhu help pannum." },
+      "ffn": { "title": "Feed-forward network", "body": "Ovvoru token-kum thaniya apply aagura chinna two-layer MLP – processing power-um stored knowledge-um add pannum." },
+      "linear": { "title": "Linear output layer", "body": "Kadaisi token-oda final vector-a vocabulary-la ovvoru token-kum oru score (logit)-a maathum." },
+      "softmax": { "title": "Softmax", "body": "Logits-a mothama 100% varra probabilities-a maathum." },
+      "output": { "title": "Next-token prediction", "body": "Probabilities-la irundhu (temperature, top-k, top-p vechu) oru token select aagi, text-oda add aagi, full process thirumba nadakkum." },
+      "crossAttention": { "title": "Cross-attention", "body": "Encoder–decoder models-la, decoder-oda queries encoder-oda keys, values-a paakkum – ippadi dhaan translation model source sentence-a padikkum." }
+    },
+    "live": {
+      "title": "Unga sentence inga",
+      "shape": "Shape:",
+      "attention": "{{h}} heads, ovvonnum {{n}} × {{n}} attention map (head 1 kaattirukkom):",
+      "addnorm": "Residual + LayerNorm ovvoru vector-aiyum mean 0, variance 1-la vechukkum:",
+      "ffn": "Ovvoru token-kum {{d}} → {{h}} → {{d}} dimensions:",
+      "linear": "{{d}} numbers → {{v}} logits. Top scores:"
+    },
+    "sizeTitle": "Unga model evlo periyadhu?",
+    "sizeBody": "Endha module-layum layers, heads illa d_model-a maathi parameters epdi valarudhu nu paarunga – apparam real models-oda compare pannunga.",
+    "paramsPerLayer": "Parameters / layer",
+    "totalParams": "Total (blocks)",
+    "models": { "model": "Model", "params": "Parameters", "yours": "Unga lab model" },
+    "takeaways": {
+      "0": "Transformer attention + feed-forward layers-oda ore maadhiri blocks-a adukkum.",
+      "1": "Residual connections, normalisation deep stacks-a train panna mudiyura maadhiri pannum.",
+      "2": "GPT style models decoder mattum use pannum; original-la encoder-um irundhuchu."
+    }
+  },
+  "prediction": {
+    "inputTitle": "Context",
+    "inputBody": "Unga text-ku apparam enna varum nu model predict pannum. Sentence-a paadhila niruththi try pannunga.",
+    "predict": "Predict (sample)",
+    "greedy": "Romba likely",
+    "append": "Sentence-la add pannu",
+    "generate": "{{n}} tokens generate pannu",
+    "stop": "Stop",
+    "chosen": "Choose aana token",
+    "history": "Generate aanadhu",
+    "clearHistory": "Generated history-a clear pannu",
+    "samplingTitle": "Sampling settings",
+    "chartTitle": "Adutha token probabilities",
+    "chartAria": "Adutha token probabilities bar chart. Romba likely: “{{top}}”, {{pct}}%.",
+    "chartHint": "Grey bars-a top-k illa top-p remove pannidichu. Andha token-a choose panna colour bar-a click pannunga.",
+    "afterTemperature": "Temperature-ku apparam",
+    "afterFiltering": "Top-k / top-p-ku apparam",
+    "removedByK": "Top-k remove pannidichu",
+    "removedByP": "Top-p remove pannidichu",
+    "source": {
+      "ngram": "Simulated logits: indha context lab-oda chinna phrase table-la irukka oru pattern-oda match aagudhu.",
+      "category": "Simulated logits: indha maadhiri word-ku apparam usually varra words-la irundhu choose pannadhu.",
+      "generic": "Simulated logits: specific pattern kedaikala, adhanaala common words suggest pannrom."
+    },
+    "stats": { "candidates": "Candidates", "keptK": "Top-k vechadhu", "keptP": "Top-p vechadhu", "entropy": "Uncertainty" },
+    "tempTitle": "Temperature enna pannudhu",
+    "tempBody": "Adhe logits moonu temperatures-la. Kammi temperature distribution-a sharp aakkum; adhiga temperature flat aakkum.",
+    "tempLabels": { "low": "focused", "mid": "balanced", "high": "creative" },
+    "tableTitle": "Ella candidates-um",
+    "table": { "token": "Token", "status": "Status", "kept": "Vechadhu" },
+    "concepts": {
+      "logits": { "title": "Logits", "body": "Output layer vocabulary-la ovvoru token-kum oru raw score kudukkum. Adhiga score = adutha token-a vara adhiga chance." },
+      "temperature": { "title": "Temperature", "body": "Softmax-ku munnaadi logits-a temperature-aala divide pannuvaanga. T < 1-na top token dominate pannum; T > 1-na rare tokens-kum chance kedaikkum." },
+      "topk": { "title": "Top-k", "body": "Adhiga probability irukka k tokens-a mattum vechu thirumba normalise pannu. Romba unlikely words select aagaama thadukkum." },
+      "topp": { "title": "Top-p (nucleus)", "body": "Probabilities kootunaa p varra romba chinna token group-a vechuko. Model-ku doubt-a irundhaa group periyadhaagum." },
+      "sampling": { "title": "Sampling vs greedy", "body": "Greedy eppovume top token-a choose pannum (repeat aagum). Sampling probability-padi random-a choose pannum (variety kedaikkum)." },
+      "autoregressive": { "title": "Oru time-ku oru token", "body": "Choose aana token add aagi, full model thirumba odum. Indha loop-la dhaan LLMs paragraphs ezhudhudhu." }
+    },
+    "takeaways": {
+      "0": "Possible-aana ovvoru adutha token-kum model oru probability kudukkum.",
+      "1": "Temperature, top-k, top-p choice evlo creative illa safe-a irukkanum nu control pannum.",
+      "2": "LLMs oru time-ku oru token predict pannradha repeat panni text generate pannum."
+    }
+  },
+  "playground": {
+    "resetAll": "Playground-a reset pannu",
+    "tabsLabel": "Playground views",
+    "tabs": { "tokens": "Tokens", "embeddings": "Embeddings", "attention": "Attention", "heads": "Heads", "prediction": "Prediction" },
+    "predictionHint": "Oru bar-a click panni andha token-a unga sentence-la add pannunga, ella view-um update aagradha paarunga."
+  },
+  "about": {
+    "title": "Transformer AI Lab pathi",
+    "intro": "Transformers, large language models epdi velai seiyudhu nu – raw text-la irundhu predict aagura adutha word varaikkum – kaatra oru interactive, multilingual learning lab.",
+    "mission": { "title": "Engaloda goal", "body": "Beginners ovvoru step-aiyum paathu, touch panni, avangalukku comfortable-aana mozhiyila modern AI-a unmaiyaa purinjukka help pannradhu." },
+    "simulation": {
+      "title": "Real maths, simulated model",
+      "body": "Ellame unga browser-la oru chinna educational model-oda odudhu, adhanaala instant-a irukkum, offline-layum velai seiyum.",
+      "real": "Real: softmax, scaled dot-product attention, positional encoding, layer normalisation, activation functions, temperature, top-k, top-p.",
+      "simulated": "Simulated: tokenizer vocabulary, embedding, weight values, head pattern biases, adutha token logits. Idhu ellam vara idathula “Simulated” nu label pannirukkom."
+    },
+    "languages": { "title": "Aaru interface mozhigal", "body": "Header-la irundhu eppo venaalum mozhiya maathunga – edhuvum reload aagaadhu, unga sentence eppovume maaraadhu, translate-um aagaadhu." },
+    "accessibility": { "title": "Ellaarukkum accessible", "body": "Keyboard navigation, screen-reader labels, high-contrast light, dark themes, unga system-oda reduced-motion setting-a respect pannra animation switch." },
+    "references": "References, innum padikka",
+    "inspiration": "Polo Club of Data Science-oda Transformer Explainer-oda educational goals-la irundhu inspire aanadhu. Idhu thanakkunu sondha design, implementation irukka oru independent project.",
+    "tech": "Build pannadhu idhula",
+    "thanks": "Ella idathulayum irukka curious learners-kaaga senjadhu."
+  }
+}

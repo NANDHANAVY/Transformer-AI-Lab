@@ -1,0 +1,647 @@
+{
+  "app": { "name": "Transformer AI Lab" },
+  "nav": {
+    "home": "Home",
+    "learn": "Learn",
+    "playground": "Playground",
+    "architecture": "Architecture",
+    "about": "About",
+    "menu": "Menu",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "mainNav": "Main navigation",
+    "moduleNav": "Module navigation",
+    "skipToContent": "Skip to content"
+  },
+  "language": { "label": "Interface language", "select": "Choose language" },
+  "theme": {
+    "toLight": "Switch to light theme",
+    "toDark": "Switch to dark theme",
+    "motionOn": "Turn animations on",
+    "motionOff": "Turn animations off"
+  },
+  "footer": {
+    "tagline": "Learn how Transformers think, in your language.",
+    "paper": "Read the original paper",
+    "simulatedNote": "Visualisations use a small simulated model."
+  },
+  "sidebar": {
+    "modules": "Learning modules",
+    "progress": "Your progress",
+    "progressLabel": "{{done}} of {{total}} modules completed",
+    "visited": "Visited",
+    "resetProgress": "Reset progress"
+  },
+  "common": {
+    "simulated": "Simulated",
+    "simulatedTooltip": "These numbers come from a small educational model computed in your browser, not from a trained LLM. The maths is real; the weights are made up so patterns are easy to see.",
+    "moduleNumber": "Module {{number}}",
+    "takeaways": "Key takeaways",
+    "completed": "Completed",
+    "markComplete": "Mark as complete",
+    "open": "Open module",
+    "updating": "Updating…",
+    "loading": "Loading…",
+    "play": "Play",
+    "pause": "Pause",
+    "step": "Step",
+    "reset": "Reset",
+    "restart": "Restart",
+    "next": "Next",
+    "previous": "Previous",
+    "stepOf": "Step {{step}} of {{total}}",
+    "selectToken": "Select a token",
+    "negative": "negative",
+    "positive": "positive"
+  },
+  "input": {
+    "label": "Your sentence",
+    "placeholder": "Type any sentence, in any language…",
+    "help": "Changes update every visualization automatically.",
+    "clear": "Clear text",
+    "reset": "Reset to the default sentence",
+    "examples": "Examples"
+  },
+  "examples": {
+    "cat": "The cat sat…",
+    "hello": "Hello, how are you?",
+    "ai": "AI is changing…",
+    "fox": "Quick brown fox",
+    "attention": "Attention is all…",
+    "ta": "தமிழ்",
+    "kn": "ಕನ್ನಡ",
+    "hi": "हिन्दी",
+    "thanglish": "Thanglish",
+    "kanglish": "Kanglish"
+  },
+  "errors": {
+    "emptyInput": "Type a sentence to see it flow through the Transformer.",
+    "tooManyTokens": "Your text has {{total}} tokens. Only the first {{max}} are visualised to keep things fast.",
+    "renderTitle": "Something went wrong while drawing this page",
+    "renderBody": "Your saved settings may be out of date. Resetting the app usually fixes it.",
+    "resetApp": "Reset and reload",
+    "notFoundTitle": "Page not found",
+    "notFoundBody": "This page does not exist. Let’s get you back to learning."
+  },
+  "settings": {
+    "title": "Model settings",
+    "reset": "Reset",
+    "dModel": "Embedding size (d_model)",
+    "numHeads": "Attention heads",
+    "numHeadsHint": "Each head learns its own way of connecting words.",
+    "numLayers": "Layers",
+    "numLayersHint": "How many Transformer blocks are stacked on top of each other.",
+    "viewLayer": "Show layer",
+    "viewHead": "Show head",
+    "causal": "Causal mask (GPT-style)",
+    "causalHint": "When on, each word may only look at itself and earlier words – just like a model that writes text left to right.",
+    "mlpHidden": "Hidden neurons",
+    "mlpHiddenHint": "Size of the feed-forward network’s hidden layer. Real models use about 4 × d_model.",
+    "activation": "Activation function",
+    "temperature": "Temperature",
+    "temperatureHint": "Low = safe and predictable, high = creative and random.",
+    "topK": "Top-k",
+    "topKHint": "Keep only the k most likely tokens.",
+    "topP": "Top-p (nucleus)",
+    "topPHint": "Keep the smallest set of tokens whose probabilities add up to p."
+  },
+  "modules": {
+    "introduction": {
+      "title": "Introduction to Transformers",
+      "short": "What a Transformer is, why it changed AI, and how it beat RNNs and LSTMs.",
+      "intro": "Transformers are the neural-network design behind ChatGPT, Gemini, Claude and most modern AI. Let’s see what makes them special."
+    },
+    "tokenization": {
+      "title": "Tokenization",
+      "short": "How text is cut into tokens and turned into ID numbers.",
+      "intro": "A model cannot read letters. First, your text is split into small pieces called tokens, and each token gets an ID number."
+    },
+    "embeddings": {
+      "title": "Embeddings",
+      "short": "How each token becomes a vector of numbers that captures meaning and position.",
+      "intro": "Each token ID is turned into a list of numbers – a vector. Similar words get similar vectors, and a positional signal tells the model where each word sits."
+    },
+    "selfAttention": {
+      "title": "Self-Attention",
+      "short": "How every word looks at the other words to understand context.",
+      "intro": "Self-attention lets each word gather information from the words around it. This is how “it” figures out that it means “the cat”."
+    },
+    "multiHead": {
+      "title": "Multi-Head Attention",
+      "short": "Many attention heads, each spotting a different kind of relationship.",
+      "intro": "Instead of one attention pattern, Transformers run several heads in parallel. Each head learns to notice something different."
+    },
+    "feedForward": {
+      "title": "Feed-Forward Network",
+      "short": "The small neural network that processes each token after attention.",
+      "intro": "After attention mixes information between words, a feed-forward network (MLP) thinks about each token on its own."
+    },
+    "architecture": {
+      "title": "Transformer Architecture",
+      "short": "The complete picture: every block, how they connect, and how data flows.",
+      "intro": "Now let’s put it all together. Click any block to learn what it does, or press play to watch your sentence travel through the model."
+    },
+    "prediction": {
+      "title": "Next-Token Prediction",
+      "short": "How an LLM picks the next word using probabilities, temperature, top-k and top-p.",
+      "intro": "At the end, the model gives every possible next token a probability. Sampling settings decide which one is chosen."
+    },
+    "playground": {
+      "title": "Transformer Playground",
+      "short": "One workspace with every tool: change any setting and watch everything update.",
+      "intro": "Experiment freely. Type a sentence, change model settings, and explore tokens, embeddings, attention heads and predictions side by side."
+    }
+  },
+  "illustrations": {
+    "introduction": "Illustration: tokens flowing in and out of a Transformer block",
+    "tokenization": "Illustration: a sentence split into coloured tokens with ID numbers",
+    "embeddings": "Illustration: words placed as points in a vector space, similar words close together",
+    "selfAttention": "Illustration: the word ‘it’ sending attention lines to earlier words",
+    "multiHead": "Illustration: four small attention heatmaps with different patterns",
+    "feedForward": "Illustration: a small neural network with input, hidden and output neurons",
+    "architecture": "Illustration: stacked Transformer blocks from embedding to softmax",
+    "prediction": "Illustration: a bar chart of next-word probabilities",
+    "playground": "Illustration: sliders, a text box and a heatmap in a workspace"
+  },
+  "home": {
+    "eyebrow": "Interactive · Visual · Multilingual",
+    "title": "Understand How Transformers Think",
+    "subtitle": "Explore the technology behind modern AI through interactive visualizations.",
+    "startLearning": "Start Learning",
+    "exploreTransformer": "Explore Transformer",
+    "heroDiagramAria": "Animated diagram: your words become tokens, then embedding vectors, pass through attention and a neural network, and become next-word probabilities.",
+    "stages": {
+      "embedding": "Embeddings",
+      "attention": "Self-attention",
+      "mlp": "Feed-forward",
+      "output": "Next-token probabilities"
+    },
+    "tryTitle": "Try it: watch your words become tokens",
+    "tryBody": "Type anything. The preview above and the tokens below update as you type.",
+    "nextGuess": "Next token guess",
+    "openPlayground": "Open in Playground",
+    "howTitle": "How a Transformer reads your sentence",
+    "how": {
+      "tokenize": { "title": "Tokenize", "body": "Text is split into tokens – words or word pieces – and each gets an ID." },
+      "embed": { "title": "Embed", "body": "Each ID becomes a vector of numbers, plus a signal for its position." },
+      "attend": { "title": "Attend", "body": "Self-attention lets every token gather context from the others." },
+      "predict": { "title": "Predict", "body": "The final vectors become probabilities for the next token." }
+    },
+    "modulesTitle": "Learning path",
+    "modulesBody": "Nine hands-on modules, from first idea to full model."
+  },
+  "intro": {
+    "what": {
+      "title": "What is a Transformer?",
+      "body": "A Transformer is a type of neural network that reads a whole sequence at once and learns which parts relate to each other. It was introduced in 2017 in the paper “Attention Is All You Need”."
+    },
+    "keyIdea": {
+      "title": "The key idea: attention",
+      "body": "Instead of reading word by word, every word can directly “look at” every other word and decide how important it is. That is called self-attention."
+    },
+    "pipeline": {
+      "title": "From text to prediction",
+      "body": "Text → tokens → vectors → many layers of attention + small neural networks → probabilities for the next token. Each module in this lab explains one step."
+    },
+    "why": {
+      "title": "Why Transformers matter",
+      "body": "Transformers solved problems that held older models back, and they scale to billions of parameters.",
+      "parallel": { "title": "Fast, parallel training", "body": "All words are processed at the same time, so GPUs can train on huge amounts of text." },
+      "longRange": { "title": "Long-range understanding", "body": "Any word can connect to any other word directly, even if they are far apart." },
+      "scale": { "title": "They keep improving with scale", "body": "Bigger models trained on more data keep getting better, which led to today’s LLMs." },
+      "transfer": { "title": "One model, many tasks", "body": "A pretrained Transformer can be adapted to translation, chat, coding, search and more." }
+    },
+    "timeline": {
+      "title": "The evolution of NLP",
+      "body": "Click a milestone to see how language AI developed over time.",
+      "items": {
+        "rules": { "year": "1950s–80s", "title": "Rule-based systems", "body": "Experts wrote grammar rules and dictionaries by hand. Systems were brittle and broke on anything unexpected." },
+        "statistical": { "year": "1990s", "title": "Statistical NLP", "body": "Models counted word sequences (n-grams) in large text collections to estimate what usually comes next." },
+        "word2vec": { "year": "2013", "title": "Word embeddings", "body": "Word2Vec learned vectors for words, so ‘king’ and ‘queen’ ended up close together. Meaning became geometry." },
+        "seq2seq": { "year": "2014", "title": "RNN & LSTM seq2seq", "body": "Recurrent networks read text one word at a time, carrying a memory forward. Great for translation, but slow and forgetful on long text." },
+        "attention": { "year": "2015", "title": "Attention is added", "body": "Bahdanau and others let the decoder ‘look back’ at all input words, fixing much of the memory problem." },
+        "transformer": { "year": "2017", "title": "The Transformer", "body": "“Attention Is All You Need” removed recurrence entirely. Only attention and feed-forward layers – fast, parallel and powerful." },
+        "pretrained": { "year": "2018", "title": "BERT & GPT", "body": "Models were pretrained on huge text corpora, then fine-tuned. BERT read in both directions; GPT predicted the next word." },
+        "scale": { "year": "2020", "title": "GPT-3 and scaling", "body": "With 175 billion parameters, GPT-3 could do new tasks from just a few examples in the prompt." },
+        "chat": { "year": "2022", "title": "Chat assistants", "body": "Instruction tuning and human feedback turned LLMs into helpful assistants like ChatGPT and Claude." },
+        "multimodal": { "year": "2023+", "title": "Multimodal & multilingual", "body": "Modern Transformers handle images, audio, code and many languages – including Tamil, Kannada and Hindi." }
+      }
+    },
+    "compare": {
+      "title": "RNN vs LSTM vs Transformer",
+      "body": "Press play to watch how each model reads the sentence. The percentage in each box shows how much that word still influences the current step.",
+      "rnn": "RNN",
+      "lstm": "LSTM",
+      "transformer": "Transformer",
+      "cellState": "cell state (long-term memory)",
+      "parallelNote": "All words in 1 parallel step",
+      "sequentialNote": "Sequential: step {{step}}",
+      "stepOf": "Word {{step}} of {{total}}",
+      "aria": "Comparison of RNN, LSTM and Transformer reading the sentence ‘The cat that I saw was tired’.",
+      "caption": "The RNN quickly forgets ‘cat’ by the time it reaches ‘tired’. The LSTM remembers longer. The Transformer connects ‘tired’ directly to ‘cat’ with attention."
+    },
+    "table": {
+      "caption": "Comparison of RNN, LSTM and Transformer models",
+      "feature": "Feature",
+      "rows": {
+        "processing": { "label": "How it reads", "rnn": "One word at a time", "lstm": "One word at a time, with gates", "transformer": "All words at once" },
+        "longRange": { "label": "Long-range links", "rnn": "Weak – memory fades quickly", "lstm": "Better – cell state keeps information", "transformer": "Strong – direct attention between any words" },
+        "speed": { "label": "Training speed", "rnn": "Slow", "lstm": "Slow", "transformer": "Fast on GPUs" },
+        "memory": { "label": "Main weakness", "rnn": "Vanishing gradients", "lstm": "Still sequential, hard to scale", "transformer": "Cost grows with sequence length²" },
+        "parallel": { "label": "Parallel processing", "rnn": "No", "lstm": "No", "transformer": "Yes" },
+        "use": { "label": "Typical use today", "rnn": "Tiny or streaming models", "lstm": "Speech, time series", "transformer": "LLMs, translation, vision, almost everything" }
+      }
+    },
+    "apps": {
+      "title": "Where Transformers are used",
+      "body": "The same architecture powers a surprising range of applications.",
+      "items": {
+        "chat": { "title": "Chat assistants", "body": "Conversational AI like ChatGPT, Gemini and Claude." },
+        "translation": { "title": "Translation", "body": "Translating between English, Tamil, Kannada, Hindi and more." },
+        "summarization": { "title": "Summarisation", "body": "Turning long documents into short summaries." },
+        "code": { "title": "Code generation", "body": "Writing and explaining programs." },
+        "search": { "title": "Search", "body": "Understanding what a search query really means." },
+        "speech": { "title": "Speech", "body": "Speech recognition and text-to-speech." },
+        "vision": { "title": "Vision", "body": "Vision Transformers treat image patches like tokens." },
+        "science": { "title": "Science", "body": "Protein structure prediction and drug discovery." }
+      }
+    },
+    "takeaways": {
+      "0": "A Transformer reads all tokens in parallel and uses attention to connect them.",
+      "1": "Attention solves the long-range memory problem of RNNs and LSTMs.",
+      "2": "The same design powers chatbots, translation, coding tools and more."
+    }
+  },
+  "tokenization": {
+    "inputTitle": "Enter text",
+    "inputBody": "Type a sentence in any language. With live update on, tokens change as you type; turn it off to use the Tokenize button.",
+    "liveUpdate": "Live update",
+    "tokenize": "Tokenize",
+    "pending": "Not tokenized yet – press Tokenize.",
+    "outputTitle": "Tokens",
+    "outputBody": "Each coloured block is one token. A dot (·) marks a space that belongs to the token. Click a token for details.",
+    "showIds": "Show token IDs",
+    "tokenListLabel": "{{count}} tokens",
+    "tokenAria": "Token {{index}}: “{{text}}”, ID {{id}}",
+    "stats": { "tokens": "Tokens", "characters": "Characters", "words": "Words", "ratio": "Characters per token" },
+    "detail": { "position": "Position", "id": "Token ID", "type": "Type", "chars": "Characters", "why": "Why this token?" },
+    "kinds": { "word": "Whole word", "subword": "Word piece", "number": "Number", "punct": "Punctuation", "space": "Whitespace" },
+    "reasons": {
+      "common": "“{{text}}” is a common word, so it has its own entry in the vocabulary.",
+      "short": "“{{text}}” is short enough to be stored as a single token.",
+      "prefix": "“{{text}}” is a common prefix, split off from a longer word.",
+      "stem": "“{{text}}” is the main part (stem) of a longer word.",
+      "chunk": "“{{text}}” is a chunk of a rare word. Rare words are built from smaller pieces.",
+      "suffix": "“{{text}}” is a common ending (suffix) such as -ing or -tion.",
+      "shortIndic": "“{{text}}” is a short word in an Indian script, kept as one token.",
+      "grapheme": "“{{text}}” is a group of letters (graphemes) from an Indian-script word. These scripts are usually split into more tokens.",
+      "number": "“{{text}}” – numbers are split into groups of up to three digits.",
+      "contraction": "“{{text}}” is an English contraction ending, like ’s or ’re.",
+      "punct": "“{{text}}” is punctuation; it gets its own token.",
+      "space": "Extra whitespace becomes its own token."
+    },
+    "explainTitle": "Token-by-token explanation",
+    "explainBody": "Why the tokenizer cut your text exactly this way.",
+    "table": { "token": "Token", "id": "ID", "explanation": "Explanation" },
+    "strategiesTitle": "Three ways to tokenize",
+    "strategiesBody": "Compare how many tokens different strategies produce for your text.",
+    "strategies": {
+      "character": { "name": "Character-level", "body": "Every character is a token. Tiny vocabulary, but sequences become very long." },
+      "word": { "name": "Word-level", "body": "Every word is a token. Short sequences, but the vocabulary explodes and unknown words break it." },
+      "subword": { "name": "Subword (BPE)", "body": "Used by modern LLMs: common words stay whole, rare words are built from pieces. The best of both." }
+    },
+    "concepts": {
+      "token": { "title": "What is a token?", "body": "A token is a small unit of text – a word, part of a word, a number or a punctuation mark. LLMs read and write tokens, not letters." },
+      "subword": { "title": "Why subwords?", "body": "Subwords let a fixed vocabulary cover any word – even new ones – by combining familiar pieces like “transform” + “ers”." },
+      "vocab": { "title": "Vocabulary", "body": "The tokenizer has a fixed list of tokens. GPT-2’s vocabulary has {{size}} entries; this lab simulates a vocabulary of the same size." },
+      "ids": { "title": "Token IDs", "body": "Each token maps to a number. The model only ever sees these numbers. The IDs shown here are simulated, not real GPT-2 IDs." }
+    },
+    "takeaways": {
+      "0": "Text is split into tokens before a model can process it.",
+      "1": "Common words become one token; rare words become several pieces.",
+      "2": "Indian-language text usually needs more tokens than English for the same meaning."
+    }
+  },
+  "embeddings": {
+    "inputTitle": "Sentence and token",
+    "sumTitle": "How “{{token}}” becomes a vector",
+    "sumBody": "The token embedding (what the word means) is added to the positional encoding (where it is). Each cell is one of the {{d}} dimensions. Hover a cell to read its value.",
+    "tokenVector": "Token embedding",
+    "positionVector": "Positional encoding (position {{pos}})",
+    "inputVector": "Input to the Transformer",
+    "matrixTitle": "The embedding matrix",
+    "matrixBody": "Your sentence is now a table of numbers: {{n}} tokens × {{d}} dimensions. Click a row to select that token.",
+    "rowAria": "Input vector for token “{{token}}”",
+    "spaceTitle": "Embedding space",
+    "spaceBody": "The vectors are projected from many dimensions down to 2-D (using PCA) so you can see them. Words with related meanings land near each other.",
+    "spaceAria": "Scatter plot of token embeddings projected to two dimensions",
+    "spaceHint": "Hover a point to see its category; click a token to select it.",
+    "legendToken": "Your tokens",
+    "legendRef": "Reference words",
+    "showRefs": "Show reference words",
+    "similarTitle": "Most similar tokens",
+    "similarBody": "Cosine similarity between “{{token}}” and the other tokens (1 = same direction, 0 = unrelated).",
+    "peTitle": "Positional encoding",
+    "peBody": "Attention on its own does not know word order. Sine and cosine waves of different frequencies give every position a unique fingerprint.",
+    "peHeatmap": "Encoding values by position and dimension",
+    "peHeatmapAria": "Heatmap of positional encodings for {{rows}} positions and {{dims}} dimensions",
+    "peHeatmapHint": "Rows are positions, columns are dimensions. Click a column to plot its wave.",
+    "peWave": "Wave for dimension {{dim}}",
+    "peWaveAria": "Line chart of the positional encoding wave for dimension {{dim}}",
+    "peWaveHint": "Dimension uses {{fn}} with frequency {{freq}}. Dots are your tokens’ positions; the dashed line is dimension {{other}} for comparison.",
+    "dimension": "Dimension",
+    "categories": {
+      "animal": "animal", "person": "person", "emotion": "emotion", "place": "place", "food": "food", "action": "action",
+      "pronoun": "pronoun", "function": "function word", "tech": "technology", "number": "number", "color": "colour",
+      "quality": "description", "time": "time", "punct": "punctuation", "space": "space", "unknown": "no known category"
+    },
+    "concepts": {
+      "token": { "title": "Token embeddings", "body": "A lookup table gives each token ID a learned vector. During training, words used in similar ways get similar vectors." },
+      "vector": { "title": "Vectors capture meaning", "body": "Directions in this space can mean something – famously, king − man + woman ≈ queen in well-trained models." },
+      "position": { "title": "Positional embeddings", "body": "Because attention sees all words at once, position information is added so “dog bites man” differs from “man bites dog”." },
+      "dimensions": { "title": "Embedding dimensions", "body": "This lab uses 8–64 dimensions so you can see them. GPT-2 small uses 768; large models use over 10,000." }
+    },
+    "takeaways": {
+      "0": "Each token becomes a vector of numbers.",
+      "1": "Similar words have similar vectors – meaning becomes geometry.",
+      "2": "Positional encoding is added so the model knows word order."
+    }
+  },
+  "attention": {
+    "inputTitle": "Your sentence",
+    "walkthroughTitle": "Watch attention step by step",
+    "walkthroughBody": "Select a token (click it on the left of the diagram), then play the 7 steps or click any step.",
+    "showAll": "Show all steps",
+    "steps": {
+      "tokens": { "title": "Input tokens", "body": "We start with the tokens of your sentence. The highlighted token is the one we follow." },
+      "embeddings": { "title": "Token embeddings", "body": "Each token enters as a vector: its embedding plus its position (or the output of the previous layer)." },
+      "qkv": { "title": "Query, Key, Value", "body": "Three weight matrices turn every vector into a Query (what am I looking for?), a Key (what do I contain?) and a Value (what do I share?)." },
+      "scores": { "title": "Attention scores", "body": "The selected token’s Query is compared with every Key using a dot product, divided by √d to keep numbers stable." },
+      "softmax": { "title": "Softmax", "body": "Softmax turns the scores into weights between 0 and 1 that add up to 100%. Thicker lines mean more attention." },
+      "weighted": { "title": "Weighted sum of values", "body": "Each Value is multiplied by its weight and they are added together. Watch the particles flow from the Values." },
+      "context": { "title": "Contextual representation", "body": "The result is a new vector for the token that now contains information from the words it paid attention to." }
+    },
+    "cols": { "tokens": "Tokens", "query": "Query (Q)", "key": "Key (K)", "value": "Value (V)", "output": "Output" },
+    "masked": "masked",
+    "patternBias": "head bias",
+    "diagramAria": "Attention diagram showing how “{{token}}” attends to the other tokens",
+    "selectTokenAria": "Follow attention for “{{token}}”",
+    "diagramHint": "Line thickness and opacity show attention strength. Hover a Key to see how its score was computed.",
+    "detail": {
+      "inputVector": "Input vector for “{{token}}”",
+      "key": "Key token",
+      "score": "score",
+      "sum": "Σ weighted values = output",
+      "contextVector": "Context vector for “{{token}}”",
+      "contextNote": "All heads’ outputs are combined, added to the input (residual) and normalised before the feed-forward network."
+    },
+    "heatmapTitle": "Attention heatmap",
+    "heatmapBody": "Each cell is one attention weight. Hover for details, click a cell to highlight that connection in the diagram. Use arrow keys to move between cells.",
+    "heatmapAria": "Attention weights for {{count}} tokens. Rows are the tokens looking, columns are the tokens being looked at.",
+    "showValues": "Show percentages",
+    "weight": "Attention weight",
+    "rowsCols": "Rows: token that is looking · Columns: token being looked at",
+    "maskedLegend": "Masked (future token)",
+    "explain": {
+      "masked": "“{{from}}” cannot look at “{{to}}” because it comes later. The causal mask hides future words.",
+      "weak": "“{{from}}” pays almost no attention to “{{to}}” ({{pct}}%).",
+      "self": "“{{from}}” attends to itself ({{pct}}%), keeping its own meaning in the mix.",
+      "previous": "“{{from}}” looks at the word right before it, “{{to}}” ({{pct}}%). This head tracks local word order.",
+      "first": "“{{from}}” looks at the first token “{{to}}” ({{pct}}%). Heads often use the first token as a resting place when nothing else matters.",
+      "coreference": "“{{from}}” is a pronoun and links to “{{to}}” ({{pct}}%) – a word it might refer to.",
+      "semantic": "“{{from}}” attends to “{{to}}” ({{pct}}%) because their meanings are related.",
+      "local": "“{{from}}” attends to the nearby word “{{to}}” ({{pct}}%). This head focuses on neighbours.",
+      "content": "“{{from}}” attends to the content word “{{to}}” ({{pct}}%), skipping small function words.",
+      "longRange": "“{{from}}” reaches back to the distant word “{{to}}” ({{pct}}%).",
+      "generic": "“{{from}}” gives {{pct}}% of its attention to “{{to}}”, based on how well its query matches that key."
+    },
+    "formulaTitle": "The attention formula",
+    "formulaBody": "Q·Kᵀ compares every query with every key. Dividing by √dₖ keeps the scores in a good range. Softmax turns each row into weights, and multiplying by V mixes the values.",
+    "simulationNote": "In this simulation the Q/K/V weights are random (untrained), so each head also adds a small, visible bias that imitates a pattern real trained heads learn. Score = α · q·k/√d + head bias.",
+    "concepts": {
+      "query": { "title": "Query – what am I looking for?", "body": "Like a question a word asks: “it” asks “which noun am I talking about?”" },
+      "key": { "title": "Key – what do I offer?", "body": "Like a label on a library book. Queries are compared with keys to find good matches." },
+      "value": { "title": "Value – what do I share?", "body": "The actual information passed along once a match is found, weighted by attention." },
+      "mask": { "title": "Causal mask", "body": "GPT-style models hide future words so that, while generating, a word can only use what came before it." }
+    },
+    "takeaways": {
+      "0": "Every token creates a Query, a Key and a Value.",
+      "1": "Attention weights come from softmax(Q·Kᵀ/√d) and always add up to 100%.",
+      "2": "The output for each token is a weighted mix of all Values – context!"
+    }
+  },
+  "multihead": {
+    "inputTitle": "Your sentence",
+    "gridTitle": "All {{n}} heads",
+    "gridBody": "Each small heatmap is one head of the selected layer. Click a head to inspect it. The percentage shows how focused the head is.",
+    "focusNote": "Focus = 100% when every token looks at exactly one other token; 0% when attention is spread evenly.",
+    "headLabel": "Head {{n}}",
+    "selectedTitle": "Head {{n}}: {{name}}",
+    "compareTitle": "Compare two heads",
+    "compareBody": "Pick two heads. The third map shows where their attention differs most.",
+    "headA": "Head A",
+    "headB": "Head B",
+    "difference": "Difference |A − B|",
+    "differenceSummary": "Heads {{a}} and {{b}} differ by {{pct}}% on average per cell – they focus on different relationships.",
+    "concatTitle": "Concatenate and project",
+    "concatBody": "For “{{token}}”, each of the {{h}} heads produces a {{dh}}-dimensional output. They are joined together and multiplied by W_O to get back a {{d}}-dimensional vector.",
+    "concatProject": "concat · W_O",
+    "layerOutput": "Multi-head attention output",
+    "patterns": {
+      "coreference": { "name": "Meaning & reference", "body": "Links related words, and pronouns like “it” to the nouns they may refer to." },
+      "previous": { "name": "Previous token", "body": "Each word looks at the word right before it – helps track phrases and word order." },
+      "first": { "name": "First token", "body": "Attention rests on the first token when no other word is especially useful." },
+      "local": { "name": "Local window", "body": "Focuses on nearby words; attention fades with distance." },
+      "self": { "name": "Self focus", "body": "Each word mostly keeps attending to itself, preserving its own meaning." },
+      "content": { "name": "Content words", "body": "Looks at nouns, verbs and adjectives, skipping words like “the” and “on”." },
+      "longRange": { "name": "Long range", "body": "Prefers distant words, connecting the start and end of the sentence." },
+      "diffuse": { "name": "Diffuse (pure Q·K)", "body": "No pattern bias – just the raw query–key match from random weights, so it looks noisy." }
+    },
+    "concepts": {
+      "why": { "title": "Why many heads?", "body": "A single head can only focus on one kind of relationship at a time. Several heads look for grammar, meaning and position in parallel." },
+      "split": { "title": "Splitting the dimensions", "body": "With d_model = 512 and 8 heads, each head works with 64 dimensions. The total work stays the same." },
+      "concat": { "title": "Combining heads", "body": "Head outputs are concatenated and mixed by an output matrix W_O, so the next layer gets all perspectives at once." },
+      "cost": { "title": "Heads in real models", "body": "GPT-2 small has 12 heads in each of 12 layers – 144 heads in total, each with its own pattern." }
+    },
+    "takeaways": {
+      "0": "Multi-head attention runs several attention heads in parallel.",
+      "1": "Different heads learn different patterns: order, meaning, reference, position.",
+      "2": "Head outputs are concatenated and projected back to d_model."
+    }
+  },
+  "ffn": {
+    "inputTitle": "Choose a token",
+    "inputBody": "The feed-forward network works on one token at a time. Pick which token’s vector to send through it.",
+    "diagramTitle": "The network for “{{token}}”",
+    "diagramBody": "Purple lines are positive weights, cyan lines negative. Animated lines carry the strongest signals for this token. Hover a hidden neuron for its values.",
+    "diagramAria": "Neural network diagram with {{inputs}} inputs, {{hidden}} hidden neurons using {{activation}}, and {{inputs}} outputs",
+    "diagramHint": "Dashed hollow neurons are inactive (output ≈ 0).",
+    "inputLayer": "Input ({{n}})",
+    "hiddenLayer": "Hidden ({{n}})",
+    "outputLayer": "Output ({{n}})",
+    "moreNeurons": "+{{n}} more",
+    "pre": "before activation",
+    "post": "after activation",
+    "activeNeurons": "{{active}} of {{total}} hidden neurons are active for this token.",
+    "neuronDots": "your hidden neurons",
+    "stats": { "input": "Input size", "hidden": "Hidden size", "ratio": "Expansion", "params": "Parameters" },
+    "activationTitle": "Activation function: {{name}}",
+    "activationChartAria": "Chart of the {{name}} activation function with the current neurons plotted on it",
+    "activations": {
+      "relu": "ReLU keeps positive values and sets negatives to zero. Simple and fast, but neurons can “die”.",
+      "gelu": "GELU is a smooth version of ReLU used by GPT and BERT. Small negative values pass through slightly.",
+      "silu": "SiLU (Swish) is x · sigmoid(x). Smooth like GELU; used in models such as LLaMA.",
+      "tanh": "Tanh squashes values into −1…1. Common in older networks, rarely used in modern Transformer MLPs."
+    },
+    "stepsTitle": "What happens inside",
+    "steps": {
+      "expand": "Linear layer expands {{d}} → {{h}} dimensions",
+      "activate": "{{name}} activation adds non-linearity",
+      "project": "Linear layer projects back to {{d}} dimensions",
+      "residual": "Add the input back (residual) and normalise"
+    },
+    "concepts": {
+      "linear": { "title": "Linear layers", "body": "A linear layer multiplies the vector by a weight matrix and adds a bias. It can mix and re-weight all dimensions." },
+      "activation": { "title": "Activation functions", "body": "Without a non-linear activation, stacked linear layers would collapse into one. Activations let the network learn complex patterns." },
+      "relu": { "title": "ReLU", "body": "max(0, x): negatives become zero. It switches neurons fully on or off." },
+      "gelu": { "title": "GELU", "body": "A smooth curve that weights inputs by how likely they are to be positive. The default in GPT-2 and BERT." },
+      "hidden": { "title": "Hidden dimensions", "body": "The hidden layer is usually 4× wider than d_model, giving the network room to store knowledge – most of a model’s parameters live here." },
+      "projection": { "title": "Output projection", "body": "The second linear layer brings the vector back to d_model so it can be added to the input and passed to the next block." }
+    },
+    "takeaways": {
+      "0": "The MLP processes each token independently after attention.",
+      "1": "It expands, applies an activation such as GELU, and projects back.",
+      "2": "MLP layers hold most of a Transformer’s parameters and much of its knowledge."
+    }
+  },
+  "architecture": {
+    "inputTitle": "Your sentence",
+    "diagramTitle": "The complete model",
+    "diagramBody": "Click any block for an explanation and a live view of your sentence at that stage. Press play to follow the data from input to prediction.",
+    "diagramAria": "Transformer architecture diagram with clickable components",
+    "playFlow": "Play data flow",
+    "learnMore": "Open the module",
+    "variants": { "decoder": "GPT (decoder-only)", "encdec": "Original (encoder–decoder)" },
+    "labels": {
+      "input": "Input text",
+      "tokenizer": "Tokenizer",
+      "embedding": "Token embedding",
+      "positional": "Positional enc.",
+      "attention": "Masked multi-head attention",
+      "addnorm": "Add & Norm",
+      "ffn": "Feed-forward network",
+      "linear": "Linear (output layer)",
+      "softmax": "Softmax",
+      "output": "Next-token probabilities",
+      "crossAttention": "Cross-attention",
+      "encInput": "Source text",
+      "decInput": "Target text (shifted)",
+      "embPos": "Embedding + position",
+      "selfAttention": "Multi-head attention",
+      "maskedAttention": "Masked multi-head attention",
+      "blockN": "Transformer block × {{n}}",
+      "encoderN": "Encoder × N",
+      "decoderN": "Decoder × N",
+      "residual": "residual connections",
+      "encoderOutput": "encoder output (K, V)"
+    },
+    "concepts": {
+      "input": { "title": "Input text", "body": "Everything starts with raw text – your prompt or sentence." },
+      "tokenizer": { "title": "Tokenizer", "body": "Splits the text into tokens and converts each to an ID from the vocabulary." },
+      "embedding": { "title": "Token embedding", "body": "Looks up a learned vector for every token ID. This is where meaning enters the model." },
+      "positional": { "title": "Positional encoding", "body": "Adds a position signal to each vector so the model knows the order of words." },
+      "attention": { "title": "Multi-head self-attention", "body": "Every token gathers information from the other tokens. In GPT-style models a causal mask stops tokens seeing the future." },
+      "addnorm": { "title": "Add & Norm", "body": "The block’s input is added to its output (a residual connection) and then normalised. This keeps training stable in deep networks." },
+      "ffn": { "title": "Feed-forward network", "body": "A small two-layer MLP applied to each token separately, adding processing power and stored knowledge." },
+      "linear": { "title": "Linear output layer", "body": "Turns the final vector of the last token into one score (logit) for every token in the vocabulary." },
+      "softmax": { "title": "Softmax", "body": "Converts the logits into probabilities that add up to 100%." },
+      "output": { "title": "Next-token prediction", "body": "A token is chosen from the probabilities (with temperature, top-k, top-p), added to the text, and the whole process repeats." },
+      "crossAttention": { "title": "Cross-attention", "body": "In encoder–decoder models, the decoder’s queries look at the encoder’s keys and values – this is how a translation model reads the source sentence." }
+    },
+    "live": {
+      "title": "Your sentence here",
+      "shape": "Shape:",
+      "attention": "{{h}} heads, each producing a {{n}} × {{n}} attention map (head 1 shown):",
+      "addnorm": "Residual + LayerNorm keeps each vector at mean 0 and variance 1:",
+      "ffn": "{{d}} → {{h}} → {{d}} dimensions for every token:",
+      "linear": "{{d}} numbers → {{v}} logits. Highest scores:"
+    },
+    "sizeTitle": "How big is your model?",
+    "sizeBody": "Change layers, heads or d_model in any module to see how the parameter count grows – then compare with real models.",
+    "paramsPerLayer": "Parameters / layer",
+    "totalParams": "Total (blocks)",
+    "models": { "model": "Model", "params": "Parameters", "yours": "Your lab model" },
+    "takeaways": {
+      "0": "A Transformer stacks identical blocks of attention + feed-forward layers.",
+      "1": "Residual connections and normalisation make deep stacks trainable.",
+      "2": "GPT-style models use only the decoder; the original also had an encoder."
+    }
+  },
+  "prediction": {
+    "inputTitle": "Context",
+    "inputBody": "The model predicts what comes after your text. Try ending your sentence mid-thought.",
+    "predict": "Predict (sample)",
+    "greedy": "Most likely",
+    "append": "Add to sentence",
+    "generate": "Generate {{n}} tokens",
+    "stop": "Stop",
+    "chosen": "Chosen token",
+    "history": "Generated",
+    "clearHistory": "Clear generated history",
+    "samplingTitle": "Sampling settings",
+    "chartTitle": "Next-token probabilities",
+    "chartAria": "Bar chart of next-token probabilities. Most likely: “{{top}}” at {{pct}}%.",
+    "chartHint": "Grey bars were removed by top-k or top-p. Click a coloured bar to choose that token.",
+    "afterTemperature": "After temperature",
+    "afterFiltering": "After top-k / top-p",
+    "removedByK": "Removed by top-k",
+    "removedByP": "Removed by top-p",
+    "source": {
+      "ngram": "Simulated logits: this context matches a pattern in the lab’s small phrase table.",
+      "category": "Simulated logits: chosen from words that usually follow this kind of word.",
+      "generic": "Simulated logits: no specific pattern found, so common words are suggested."
+    },
+    "stats": { "candidates": "Candidates", "keptK": "Kept by top-k", "keptP": "Kept by top-p", "entropy": "Uncertainty" },
+    "tempTitle": "What temperature does",
+    "tempBody": "The same logits at three temperatures. Low temperature sharpens the distribution; high temperature flattens it.",
+    "tempLabels": { "low": "focused", "mid": "balanced", "high": "creative" },
+    "tableTitle": "All candidates",
+    "table": { "token": "Token", "status": "Status", "kept": "Kept" },
+    "concepts": {
+      "logits": { "title": "Logits", "body": "The output layer gives every vocabulary token a raw score. Higher score = more likely next token." },
+      "temperature": { "title": "Temperature", "body": "Logits are divided by the temperature before softmax. T < 1 makes the top token dominate; T > 1 gives rare tokens a chance." },
+      "topk": { "title": "Top-k", "body": "Keep only the k highest-probability tokens and renormalise. Stops very unlikely words from being picked." },
+      "topp": { "title": "Top-p (nucleus)", "body": "Keep the smallest group of tokens whose probabilities add up to p. The group grows when the model is unsure." },
+      "sampling": { "title": "Sampling vs greedy", "body": "Greedy always picks the top token (repetitive). Sampling picks randomly by probability (more varied)." },
+      "autoregressive": { "title": "One token at a time", "body": "The chosen token is appended and the whole model runs again. That loop is how LLMs write paragraphs." }
+    },
+    "takeaways": {
+      "0": "The model outputs a probability for every possible next token.",
+      "1": "Temperature, top-k and top-p control how creative or safe the choice is.",
+      "2": "LLMs generate text by repeating prediction one token at a time."
+    }
+  },
+  "playground": {
+    "resetAll": "Reset playground",
+    "tabsLabel": "Playground views",
+    "tabs": { "tokens": "Tokens", "embeddings": "Embeddings", "attention": "Attention", "heads": "Heads", "prediction": "Prediction" },
+    "predictionHint": "Click a bar to add that token to your sentence and watch every view update."
+  },
+  "about": {
+    "title": "About Transformer AI Lab",
+    "intro": "An interactive, multilingual learning lab that shows how Transformers and large language models work – from raw text to the next predicted word.",
+    "mission": { "title": "Our goal", "body": "Help beginners build real intuition for modern AI by seeing and touching every step, in the language they are most comfortable with." },
+    "simulation": {
+      "title": "Real maths, simulated model",
+      "body": "Everything runs in your browser with a small educational model so it is instant and works offline.",
+      "real": "Real: softmax, scaled dot-product attention, positional encoding, layer normalisation, activation functions, temperature, top-k and top-p.",
+      "simulated": "Simulated: the tokenizer vocabulary, the embedding and weight values, the head pattern biases and the next-token logits. These are labelled “Simulated” wherever they appear."
+    },
+    "languages": { "title": "Six interface languages", "body": "Switch languages any time from the header – nothing reloads and your sentence is never changed or translated." },
+    "accessibility": { "title": "Accessible by design", "body": "Keyboard navigation, screen-reader labels, high-contrast light and dark themes, and an animation switch that also respects your system’s reduced-motion setting." },
+    "references": "References and further reading",
+    "inspiration": "Inspired by the educational goals of Transformer Explainer by the Polo Club of Data Science. This is an independent project with its own design and implementation.",
+    "tech": "Built with",
+    "thanks": "Made for curious learners everywhere."
+  }
+}
